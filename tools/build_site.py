@@ -40,7 +40,8 @@ LESSONS = [
      ['animal']),
     ('2-1_de', 'Block 2 · Lektion 1', 'Erkennen und Bauen',
      'Block 2 Lesson 1 (Deutsch).mcworld', 'lektion-2-1.html',
-     []),
+     ['material_detect', 'surrounding_detect', 'spiral', '3d_space',
+      'simulations']),
 ]
 
 BLOCK = re.compile(r'``\|\|([^|]+)\|\|``')

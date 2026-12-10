@@ -1,6 +1,6 @@
 {
     "name": "codingfundamentals-de",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Deutsche Tutorial-Texte fuer die Coding-Fundamentals-Welten",
     "dependencies": {},
     "files": [
@@ -24,7 +24,12 @@
         "1-5_de/cattle.md",
         "1-5_de/hazing.md",
         "1-5_de/clear_area.md",
-        "1-6_de/animal.md"
+        "1-6_de/animal.md",
+        "2-1_de/material_detect.md",
+        "2-1_de/surrounding_detect.md",
+        "2-1_de/spiral.md",
+        "2-1_de/3d_space.md",
+        "2-1_de/simulations.md"
     ],
     "target": "minecraft"
 }

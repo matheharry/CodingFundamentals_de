@@ -15,7 +15,101 @@
 <p class="crumbs"><a href="index.html">Start</a> → Block 2 · Lektion 1</p>
 <h1>Erkennen und Bauen</h1><p class="lead">Block 2 · Lektion 1</p>
 <p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/2-1_de/Block%202%20Lesson%201%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
-<p>Für diese Welt gibt es noch keine deutschen Tutorial-Texte. Sie lädt im CodeBuilder weiterhin die englischen Texte.</p>
+<section class="card"><h2>Erkenne dein erstes Material</h2><h3>Schritt 1</h3>
+<p>Der Agent muss den <strong>Goldblock</strong> <strong>zerstören</strong> und dann <strong>einsammeln</strong>.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;material&quot;, function () {
+    for (let index = 0; index &lt; 3; index++) {
+        agent.move(LEFT, 1)
+        if (agent.inspect(AgentInspection.Block, FORWARD) == GOLD_BLOCK) {
+
+        }
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;1&quot;, function () {
+    for (let index = 0; index &lt; 3; index++) {
+        agent.move(LEFT, 1)
+        if (agent.inspect(AgentInspection.Block, FORWARD) == GOLD_BLOCK) {
+            agent.destroy(FORWARD)
+            agent.collectAll()
+        }
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-1_de/material_detect</code></p></section>
+<section class="card"><h2>Die Umgebung</h2><h3>Schritt 1</h3>
+<p>Solange der Agent den Block <strong>unter</strong> sich prüft und der Block <strong>Stein</strong> ist, muss der Agent <strong>vorwärts gehen</strong>. Wenn der Agent <strong>vorn</strong> keinen Block <strong>erkennt</strong>, geht er <strong>vorwärts</strong>. Sonst <strong>dreht</strong> er sich <strong>nach links</strong>.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;inspect&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, DOWN) == STONE) {
+
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;inspect&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, DOWN) == STONE) {
+        if (!(agent.detect(AgentDetection.Block, FORWARD))) {
+            agent.move(FORWARD, 1)
+        } else {
+            agent.turn(LEFT_TURN)
+        }
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-1_de/surrounding_detect</code></p></section>
+<section class="card"><h2>Spirale</h2><h3>Schritt 1</h3>
+<p>Solange der Agent den Block <strong>vorn</strong> prüft und der Block <strong>nicht</strong> der <strong>Goldblock</strong> ist, muss der Agent <strong>vorwärts gehen</strong>. Wenn der Agent <strong>vorn</strong> keinen Block <strong>erkennt</strong>, geht er auch <strong>vorwärts</strong>. Sonst <strong>dreht</strong> er sich <strong>nach links</strong>. Wenn der Agent den <strong>Goldblock</strong> erreicht, muss er ihn <strong>zerstören</strong> und <strong>einsammeln</strong>.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;3&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_BLOCK) {
+        if (!(agent.detect(AgentDetection.Block, FORWARD))) {
+            agent.move(FORWARD, 1)
+        } else {
+            agent.turn(LEFT_TURN)
+        }
+    }
+    agent.destroy(FORWARD)
+    agent.collectAll()
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-1_de/spiral</code></p></section>
+<section class="card"><h2>Raum in 3D</h2><h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er zum <strong>Goldblock</strong> kommt und ihn einsammelt. Der Agent macht das zuerst auf dem Boden. Danach <strong>geht er 3 Ebenen nach oben</strong> und wiederholt den Ablauf.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;3D&quot;, function () {
+    for (let index = 0; index &lt; 2; index++) {
+
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;3D&quot;, function () {
+    for (let index = 0; index &lt; 2; index++) {
+        while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_BLOCK) {
+            if (!(agent.detect(AgentDetection.Block, FORWARD))) {
+                agent.move(FORWARD, 1)
+            } else {
+                agent.turn(LEFT_TURN)
+            }
+        }
+        agent.destroy(FORWARD)
+        agent.collectAll()
+        agent.move(UP, 3)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-1_de/3d_space</code></p></section>
+<section class="card"><h2>Simulation</h2><h3>Schritt 1</h3>
+<p>Willkommen bei den Simulationen! Programmiere den Agenten so, dass er die Goldblöcke einsammelt und Hindernisse auf seinem Weg zerstört.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;simulations&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_BLOCK) {
+        if (agent.inspect(AgentInspection.Block, LEFT) == GOLD_BLOCK) {
+
+        }
+        if (agent.detect(AgentDetection.Block, FORWARD)) {
+            agent.turn(LEFT_TURN)
+        }
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;5&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_BLOCK) {
+        if (agent.inspect(AgentInspection.Block, LEFT) == GOLD_BLOCK) {
+            agent.destroy(LEFT)
+            agent.collectAll()
+        }
+        if (agent.detect(AgentDetection.Block, FORWARD)) {
+            agent.turn(LEFT_TURN)
+        }
+        agent.move(FORWARD, 1)
+    }
+    agent.destroy(FORWARD)
+    agent.collectAll()
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-1_de/simulations</code></p></section>
 </main>
 <footer class="site">
 Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
