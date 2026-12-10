@@ -158,7 +158,9 @@ def build():
             '<td><a href="%s">.mcworld laden</a></td>'
             '<td><a href="%s">Texte ansehen</a></td></tr>'
             % (label.replace(' · ', '<br>'), topic,
-               '%d deutsche Tutorials' % len(found) if found else 'noch ohne deutsche Tutorials',
+               ('1 deutsches Tutorial' if len(found) == 1
+                else '%d deutsche Tutorials' % len(found)) if found
+               else 'noch ohne deutsche Tutorials',
                world_path.replace(' ', '%20').replace('(', '%28').replace(')', '%29'),
                page))
 
