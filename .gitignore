@@ -1,0 +1,15 @@
+# Freebuff Desktop – lokale Chat-Daten, nicht veröffentlichen
+.freebuff/
+
+# Arbeitsordner der Werkzeuge (mcworld.py scan/build)
+work/
+.verify_tmp/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+desktop.ini

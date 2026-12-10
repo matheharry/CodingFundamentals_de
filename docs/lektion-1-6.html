@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemeinsame Aufgabe – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 1 · Lektion 6</p>
+<h1>Gemeinsame Aufgabe</h1><p class="lead">Block 1 · Lektion 6</p>
+<p><a href="1-6_de/Block%201%20Lesson%206%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Gemeinsame Aufgabe</h2><h2>Gemeinsame Aufgabe</h2>
+<h3>Schritt 1</h3>
+<p>Wähle die Blöcke aus, die du brauchst, um den Tieren das richtige Zuhause zu bauen. Du findest hier alle Blöcke, die wir in den Lektionen verwendet haben, zum Ausprobieren!</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;run&quot;, function () {
+    agent.teleportToPlayer()
+    agent.turn(LEFT_TURN)
+    agent.move(FORWARD, 1)
+    while (!(agent.detect(AgentDetection.Block, FORWARD))) {
+
+    }
+    agent.place(FORWARD)
+    agent.destroy(FORWARD)
+    agent.setItem(GRASS, 1, 1)
+    for (let index = 0; index &lt; 4; index++) {
+
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-6_de/animal</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

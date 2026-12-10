@@ -1,0 +1,74 @@
+# Coding Fundamentals – Deutsch
+
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe **Coding Fundamentals**.
+Die Welten, Schilder, NPC-Dialoge und die Anleitungen im CodeBuilder sind auf Deutsch übersetzt.
+
+**Website:** <https://matheharry.github.io/CodingFundamentals_de/>
+
+## Welten
+
+| Einheit | Thema | Welt | Texte |
+| --- | --- | --- | --- |
+| Block 1 · Lektion 1 | Bewegung und der Agent | [.mcworld laden](<1-1_de/Block 1 Lesson 1 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-1.html) |
+| Block 1 · Lektion 2 | Hilfe für die Meeresschildkröten | [.mcworld laden](<1-2_de/Block 1 Lesson 2 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-2.html) |
+| Block 1 · Lektion 3 | Schleifen und Bedingungen | [.mcworld laden](<1-3_de/Block 1 Lesson 3 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-3.html) |
+| Block 1 · Lektion 4 | Bambus und Verstecke | [.mcworld laden](<1-4_de/Block 1 Lesson 4 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-4.html) |
+| Block 1 · Lektion 5 | Tiere und Gehege | [.mcworld laden](<1-5_de/Block 1 Lesson 5 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-5.html) |
+| Block 1 · Lektion 6 | Gemeinsame Aufgabe | [.mcworld laden](<1-6_de/Block 1 Lesson 6 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-6.html) |
+| Block 2 · Lektion 1 | Erkennen und Bauen | [.mcworld laden](<2-1_de/Block 2 Lesson 1 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-2-1.html) |
+
+Die `.mcworld`-Dateien im Hauptordner sind die englischen Originale und bleiben als Vergleich liegen.
+
+## Welt in Minecraft Education öffnen
+
+1. Lade die `.mcworld`-Datei herunter.
+2. Öffne die Datei mit einem Doppelklick. Minecraft Education importiert die Welt.
+3. Starte die Welt und öffne den CodeBuilder mit `C`.
+
+## Deutsche Texte im CodeBuilder
+
+Der CodeBuilder lädt seine Anleitungen aus einem GitHub-Repository. Die Anleitungen in diesem Projekt sind Markdown-Dateien im Ordner der jeweiligen Lektion, zum Beispiel `1-1_de/agent-move.md`.
+
+Die deutschen Welten zeigen mit ihren Tutorial-Links auf dieses Repository:
+
+```
+https://minecraft.makecode.com/?ipc=1&inGame=1&lang=de&noRunOnX=1
+#tutorial:github:matheharry/CodingFundamentals_de/1-1_de/agent-move
+```
+
+Eine Änderung an einer Markdown-Datei ändert damit den Text im CodeBuilder. MakeCode zwischenspeichert Anleitungen. Ein neues Release im Repository hilft, wenn eine Änderung nicht erscheint.
+
+Block 2 · Lektion 1 hat noch keine deutschen Anleitungen. Diese Welt lädt weiterhin die englischen Texte von `Mojang/EducationContent`.
+
+## Aufbau des Projekts
+
+| Ordner | Inhalt |
+| --- | --- |
+| `1-1_de` … `1-6_de`, `2-1_de` | deutsche Welt, deutsche Anleitungen und Unterrichtsmaterial je Lektion |
+| `tools/` | Werkzeuge zum Übersetzen und Prüfen der Welten |
+| `docs/` | die Website (GitHub Pages) |
+
+## Werkzeuge
+
+| Datei | Aufgabe |
+| --- | --- |
+| `tools/mcworld.py` | Welt untersuchen (`scan`) und neu bauen (`build`), mit `verify` prüfen |
+| `tools/point_codebuilder.py` | Tutorial-Links in den Welten auf dieses Repository setzen |
+| `tools/build_site.py` | Website in `docs/` aus den Markdown-Dateien erzeugen |
+
+```bash
+python tools/point_codebuilder.py --dry-run   # nur zeigen, was sich ändert
+python tools/build_site.py                    # Website neu erzeugen
+python tools/mcworld.py verify "1-1_de/Block 1 Lesson 1 (Deutsch).mcworld"
+```
+
+## Website
+
+Die Website liegt in `docs/` und wird von GitHub Pages aus dem Branch `main` veröffentlicht.
+Nach einer Textänderung: `python tools/build_site.py` und dann committen.
+
+## Rechte
+
+Die Welten stammen aus der Unterrichtsreihe „Coding Fundamentals“ von Minecraft Education
+(Mojang / ReWrite Media). Die deutschen Übersetzungen sind eine inoffizielle Arbeit für den
+Unterricht. Alle Rechte an den Originalinhalten bleiben bei den Rechteinhabern.

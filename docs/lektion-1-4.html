@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bambus und Verstecke – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 1 · Lektion 4</p>
+<h1>Bambus und Verstecke</h1><p class="lead">Block 1 · Lektion 4</p>
+<p><a href="1-4_de/Block%201%20Lesson%204%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Sichere das Gebiet</h2><h2>Sichere das Gebiet</h2>
+<h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er einen <strong>Eichenzaun</strong> baut. Der Agent muss <strong>Eichenzaun</strong>-Blöcke nach rechts setzen, Hindernisse zerstören und vorwärts gehen. Der Zaun soll <strong>17 Blöcke</strong> lang sein.</p>
+<h3 class="hint">Tipp</h3>
+<p>Achte darauf, dass der Agent die Blöcke rechts setzt und die Blöcke links zerstört.</p>
+<figure><figcaption>Code</figcaption><pre><code>player.onChat(&quot;fence&quot;, function () {
+    agent.setItem(OAK_FENCE, 64, 1)
+    for (let index = 0; index &lt; 17; index++) {
+            }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;fence&quot;, function () {
+    agent.setItem(OAK_FENCE, 64, 1)
+    for (let index = 0; index &lt; 17; index++) {
+        agent.place(RIGHT)
+        agent.destroy(FORWARD)
+        agent.move(FORWARD, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-4_de/secure_area</code></p></section>
+<section class="card"><h2>Bambus-Rand</h2><h2>Bambus-Rand</h2>
+<h3>Schritt 1</h3>
+<p>Es gibt einen Startcode, den wir für dich vorbereitet haben. Versuche, ihn zuerst auszuführen. Das Ziel ist, Bambus entlang der <strong>4</strong> Seiten des Panda-Grundstücks zu pflanzen.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;bamboo&quot;, function () {
+    agent.setItem(BAMBOO, 64, 1)
+    for (let index = 0; index &lt; 16; index++) {
+        agent.place(DOWN)
+        agent.move(FORWARD, 1)
+    }
+    agent.turn(LEFT_TURN)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-4_de/bamboo_border</code></p></section>
+<section class="card"><h2>Bambus-Versteck</h2><h2>Bambus-Versteck</h2>
+<h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er auf jeder Seite der Sandfläche <strong>3</strong> Blöcke Bambus pflanzt. Füge einen Befehl <code class="block">Agent, dreh dich</code> hinzu, damit der Agent die Aufgabe abschließen kann.</p>
+<h3 class="hint">Tipp</h3>
+<p>Es sollten 2 <strong>wiederhole</strong>-Schleifen sein, eine in der anderen.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;bamboo&quot;, function () {
+    for (let index = 0; index &lt; 3; index++) {
+        agent.setItem(BAMBOO, 64, 1)
+        agent.place(DOWN)
+        agent.move(FORWARD, 1)
+    }
+    agent.turn(RIGHT_TURN)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-4_de/hideaway</code></p></section>
+<section class="card"><h2>Mach die Gegend schön!</h2><h2>Mach die Gegend schön!</h2>
+<h3>Schritt 1</h3>
+<p>Du musst <strong>14 Löwenzahn</strong> entlang der <strong>4</strong> Seiten des Verstecks pflanzen. Der Agent kann <strong>14</strong> Löwenzahn auf einer Seite pflanzen.</p>
+<h3 class="hint">Tipp</h3>
+<p>Vergiss nicht, eine Anzahl für den Befehl <code class="block">Agent, setze Block</code> auszuwählen.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;flower&quot;, function () {
+    for (let index = 0; index &lt; 4; index++) {
+        for (let index = 0; index &lt; 14; index++) {
+            agent.setItem(YELLOW_FLOWER, 64, 1)
+            agent.place(DOWN)
+            agent.move(FORWARD, 1)
+        }
+        agent.turn(RIGHT_TURN)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-4_de/flower</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

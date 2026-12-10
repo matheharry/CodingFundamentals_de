@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schleifen und Bedingungen – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 1 · Lektion 3</p>
+<h1>Schleifen und Bedingungen</h1><p class="lead">Block 1 · Lektion 3</p>
+<p><a href="1-3_de/Block%201%20Lesson%203%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Finde das Junge!</h2><h2>Finde das Junge!</h2>
+<h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er einen Weg gräbt, ohne zu wissen, wie weit er geht – mit <code class="block">solange</code> und <code class="block">Agent, erkenne</code>. Der Agent muss <code class="block">Agent, zerstöre vorwärts</code> und <code class="block">Agent, zerstöre nach oben</code>, damit du durch den ganzen Schnee gehen kannst! Wenn du fertig bist, drücke die <strong>Play</strong>-Taste, um den Code zu kompilieren. Vergiss nicht, deinen Code in Minecraft auszuführen.</p>
+<h3 class="hint">Tipp</h3>
+<p>Achte auf die Formen der Code-Schnipsel, wenn du sie zusammensteckst. Verwende <code class="block">Agent, bewege dich vorwärts</code>.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;cub&quot;, function () {
+    while (agent.detect(AgentDetection.Block, FORWARD)) {
+
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;cub&quot;, function () {
+    while (agent.detect(AgentDetection.Block, FORWARD)) {
+        agent.destroy(FORWARD)
+        agent.move(FORWARD, 1)
+        agent.destroy(UP)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-3_de/locate-cub</code></p></section>
+<section class="card"><h2>Die große Schlucht!</h2><h2>Die große Schlucht!</h2>
+<h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er eine <strong>Brücke</strong> über die Schlucht im Eis baut. Mit <code class="block">Agent, setze Block oder Gegenstand</code> sorgst du dafür, dass der Agent die nötigen Materialien im Inventar hat. Wähle <strong>Eiche</strong> als Baumaterial und <strong>64</strong> als <strong>Anzahl der Blöcke</strong>. <code class="block">solange</code> der Agent <strong>keine</strong> Blöcke nach unten erkennt, soll er die Eichenbretter <strong>nach unten</strong> setzen und <strong>vorwärts</strong> gehen, um eine Brücke zu bauen.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;chasm&quot;, function () {
+    agent.setItem(PLANKS_OAK, 1, 1)
+    agent.move(FORWARD, 1)
+    while (!(agent.detect(AgentDetection.Block, DOWN))) {
+
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;chasm&quot;, function () {
+    agent.setItem(PLANKS_OAK, 64, 1)
+    agent.move(FORWARD, 1)
+    while (!(agent.detect(AgentDetection.Block, FORWARD))) {
+        agent.place(DOWN)
+        agent.move(FORWARD, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-3_de/chasm</code></p></section>
+<section class="card"><h2>Höher hinaus!</h2><h2>Höher hinaus!</h2>
+<h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er einen Turm aus <strong>Eichenholz</strong> baut, der <strong>10</strong> Blöcke hoch ist. Sorge zuerst dafür, dass der Agent mit dem Befehl <code class="block">Agent, setze Block oder Gegenstand</code> <strong>64</strong> Blöcke <strong>Eichenbretter</strong> hat. Programmiere den Agenten, Eichenbretter <strong>vorwärts</strong>, <strong>links</strong> und <strong>rechts</strong> zu setzen – mit dem <code class="block">Agent, platziere</code>-Block. Nach dem Setzen muss der Agent <strong>nach oben</strong> gehen.</p>
+<h3 class="hint">Tipp</h3>
+<p>Versuche einen <code class="block">wiederhole</code>-Block und ändere die Zahl auf <strong>10</strong>.</p>
+<h3>Schritt 2</h3>
+<p>Programmiere den Agenten so, dass er vom Turm <strong>nach unten</strong> geht und eine <strong>Leiter</strong> baut, die <strong>10</strong> Blöcke hoch ist. Du brauchst die Leiter, damit du hinaufklettern kannst!</p>
+<h3 class="hint">Tipp</h3>
+<p>Vergiss nicht, mit <code class="block">Agent, setze Block</code> <strong>64</strong> Blöcke <strong>Leiter</strong> im Inventar des Agenten auszuwählen, damit er die Leiter setzen kann.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;tower&quot;, function () {
+    agent.move(FORWARD, 1)
+    agent.setItem(LADDER, 64, 1)
+    for (let index = 0; index &lt; 10; index++) {
+        agent.place(FORWARD)
+        agent.move(UP, 1)
+    }
+    agent.move(DOWN, 10)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-3_de/higher-ground</code></p></section>
+<section class="card"><h2>Getrennte Familie!</h2><h2>Getrennte Familie!</h2>
+<h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er eine Brücke über die Schlucht im Eis baut. Sorge dafür, dass der Agent <strong>64</strong> Blöcke <strong>Eichenbretter</strong> im Inventar hat.</p>
+<h3 class="hint">Tipp</h3>
+<p>Vergiss nicht, in deiner <strong>solange</strong>-Schleife <strong>nicht</strong> zu verwenden. Überlege, wo der Agent die Blöcke setzen soll.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;family&quot;, function () {
+    agent.setItem(PLANKS_OAK, 64, 1)
+    agent.move(FORWARD, 1)
+    while (!(agent.detect(AgentDetection.Block, FORWARD))) {
+        agent.place(DOWN)
+        agent.move(FORWARD, 1)
+        agent.turn(LEFT_TURN)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-3_de/separated-family</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>
