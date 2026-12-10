@@ -38,6 +38,8 @@ https://minecraft.makecode.com/?ipc=1&inGame=1&lang=de&noRunOnX=1
 
 Eine Änderung an einer Markdown-Datei ändert damit den Text im CodeBuilder. MakeCode zwischenspeichert Anleitungen. Ein neues Release im Repository hilft, wenn eine Änderung nicht erscheint.
 
+Wichtig für neue Texte: MakeCode lädt die Dateien aus einem **Release** des Repositories. Jedes Tutorial steht in der Dateiliste von `pxt.json`. Nach einer neuen Datei also `pxt.json` ergänzen, committen und ein neues Release anlegen (Tag `v1.0.1`, `v1.0.2` …).
+
 Block 2 · Lektion 1 hat noch keine deutschen Anleitungen. Diese Welt lädt weiterhin die englischen Texte von `Mojang/EducationContent`.
 
 ## Aufbau des Projekts

@@ -224,6 +224,9 @@ def build():
              'dieser Datei ändert den Text in Minecraft. Das Werkzeug '
              '<code>tools/point_codebuilder.py</code> trägt die Links in die '
              'Welten ein.</p>',
+             '<p>MakeCode lädt die Dateien aus einem Release des Repositories. '
+             'Nach einem neuen Text ist deshalb ein neues Release nötig. Jedes '
+             'Tutorial steht außerdem in der Dateiliste von <code>pxt.json</code>.</p>',
              '<h2>Aufbau des Projekts</h2>',
              '<ul><li><code>1-1_de</code> bis <code>1-6_de</code>, <code>2-1_de</code>: '
              'deutsche Welt und deutsche Anleitungen je Lektion</li>'
