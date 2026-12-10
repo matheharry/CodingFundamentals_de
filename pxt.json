@@ -1,0 +1,30 @@
+{
+    "name": "codingfundamentals-de",
+    "version": "1.0.0",
+    "description": "Deutsche Tutorial-Texte fuer die Coding-Fundamentals-Welten",
+    "dependencies": {},
+    "files": [
+        "README.md",
+        "1-1_de/welcome.md",
+        "1-1_de/agent-move.md",
+        "1-1_de/agent-up.md",
+        "1-1_de/last-room.md",
+        "1-2_de/tracks.md",
+        "1-2_de/blocked-path.md",
+        "1-2_de/garbage.md",
+        "1-3_de/locate-cub.md",
+        "1-3_de/chasm.md",
+        "1-3_de/higher-ground.md",
+        "1-3_de/separated-family.md",
+        "1-4_de/secure_area.md",
+        "1-4_de/bamboo_border.md",
+        "1-4_de/hideaway.md",
+        "1-4_de/flower.md",
+        "1-5_de/chicken_coup.md",
+        "1-5_de/cattle.md",
+        "1-5_de/hazing.md",
+        "1-5_de/clear_area.md",
+        "1-6_de/animal.md"
+    ],
+    "target": "minecraft"
+}
