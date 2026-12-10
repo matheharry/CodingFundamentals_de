@@ -15,11 +15,10 @@
 <p class="crumbs"><a href="index.html">Start</a> → Block 1 · Lektion 1</p>
 <h1>Bewegung und der Agent</h1><p class="lead">Block 1 · Lektion 1</p>
 <p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/1-1_de/Block%201%20Lesson%201%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
-<section class="card"><h2>welcome</h2><h3>Schritt 1</h3>
+<section class="card"><h2>Willkommen</h2><h3>Schritt 1</h3>
 <p>Heiße deinen Agenten willkommen!</p>
 <figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>loops.onStart()</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-1_de/welcome</code></p></section>
-<section class="card"><h2>Programmiere den Agenten so, dass er zur Goldplatte läuft!</h2><h2>Programmiere den Agenten so, dass er zur Goldplatte läuft!</h2>
-<h3>Schritt 1</h3>
+<section class="card"><h2>Programmiere den Agenten so, dass er zur Goldplatte läuft!</h2><h3>Schritt 1</h3>
 <p>Wähle einen <code class="block">bei Chat</code>-Befehl und benenne ihn von <strong>run</strong> in <strong>1</strong> um. Wähle einen <code class="block">Agent, bewege dich vorwärts</code>-Block und ziehe ihn in den <code class="block">bei Chat</code>-Befehl. Ändere die <strong>Anzahl</strong> der Schritte, die der Agent geht, auf <strong>3</strong>, damit der Agent die Goldplatte erreicht. Wenn du fertig bist, drücke die <strong>Play</strong>-Taste, um den Code zu kompilieren, gehe dann zu Minecraft, drücke <strong>t</strong> und tippe <strong>1</strong> ein.</p>
 <h3 class="hint">Tipp</h3>
 <p>Du kannst die Anzahl der Schritte, die dein Agent geht, ändern, indem du die Zahl im Block <code class="block">Agent, bewege dich</code> änderst. Du kannst auch einen <code class="block">Agent, dreh dich</code>-Block verwenden, um den Agenten nach links oder rechts zu drehen.</p>
@@ -27,15 +26,13 @@
     agent.move(FORWARD, 1)
     agent.turn(LEFT_TURN)
 })</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-1_de/agent-move</code></p></section>
-<section class="card"><h2>Programmiere den Agenten so, dass er nach oben zur Goldplatte kommt!</h2><h2>Programmiere den Agenten so, dass er nach oben zur Goldplatte kommt!</h2>
-<h3>Schritt 1</h3>
+<section class="card"><h2>Programmiere den Agenten so, dass er nach oben zur Goldplatte kommt!</h2><h3>Schritt 1</h3>
 <p>Nutze <code class="block">bei Chat</code>- und <code class="block">Agent, bewege dich</code>-Befehle, um den Agenten zur Goldplatte zu programmieren. Du kannst den Agenten so programmieren, dass er sich <strong>nach oben</strong> bewegt. Wenn du fertig bist, drücke die <strong>Play</strong>-Taste, um den Code zu kompilieren. Gehe zu Minecraft, um deinen Code im Spiel auszuführen.</p>
 <figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;up&quot;, function () {
     agent.move(FORWARD, 1)
     agent.turn(LEFT_TURN)
 })</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-1_de/agent-up</code></p></section>
-<section class="card"><h2>Programmiere den Agenten so, dass er nach oben zur Goldplatte kommt!</h2><h2>Programmiere den Agenten so, dass er nach oben zur Goldplatte kommt!</h2>
-<h3>Schritt 1</h3>
+<section class="card"><h2>Programmiere den Agenten so, dass er nach oben zur Goldplatte kommt!</h2><h3>Schritt 1</h3>
 <p>Programmiere den Agenten so, dass er die Goldplatte erreicht. Du musst auf deiner Goldplatte bleiben, während der Agent auf der anderen bleiben muss. Wenn du fertig bist, drücke die <strong>Play</strong>-Taste, um den Code zu kompilieren. Gehe zu Minecraft, um deinen Code auszuführen.</p>
 <figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;last&quot;, function () {
     agent.move(FORWARD, 1)

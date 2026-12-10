@@ -44,6 +44,8 @@ LESSONS = [
 ]
 
 BLOCK = re.compile(r'``\|\|([^|]+)\|\|``')
+# Fallback titles for tutorials that have no heading of their own.
+TITLES = {'welcome': 'Willkommen'}
 
 
 # ---------------------------------------------------------------- markdown --
@@ -54,8 +56,9 @@ def inline(text):
     return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
 
 
-def render_md(text):
+def render_md(text, skip_first_h1=False):
     out, para = [], []
+    dropped_h1 = False
 
     def flush():
         if para:
@@ -93,7 +96,11 @@ def render_md(text):
             i += 1
         elif s.startswith('# '):
             flush()
-            out.append('<h2>%s</h2>' % inline(s[2:]))
+            # the first heading is already the title of the card
+            if skip_first_h1 and not dropped_h1:
+                dropped_h1 = True
+            else:
+                out.append('<h2>%s</h2>' % inline(s[2:]))
             i += 1
         elif not s:
             flush()
@@ -181,10 +188,12 @@ def build():
             path = os.path.join(ROOT, folder, name + '.md')
             with open(path, encoding='utf-8-sig') as fh:
                 text = fh.read()
-            heading = first_heading(text) or name
+            heading = (first_heading(text) or TITLES.get(name)
+                       or name.replace('_', ' ').replace('-', ' ').capitalize())
             parts.append('<section class="card"><h2>%s</h2>%s'
                          '<p class="meta">CodeBuilder-Link: <code>%s</code></p>'
-                         '</section>' % (html.escape(heading), render_md(text),
+                         '</section>' % (html.escape(heading),
+                                         render_md(text, skip_first_h1=True),
                                          html.escape(tutorial_link(folder, name))))
         with open(os.path.join(DOCS, page), 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(layout('%s – %s' % (topic, SITE_NAME), '\n'.join(parts)))

@@ -15,8 +15,7 @@
 <p class="crumbs"><a href="index.html">Start</a> → Block 1 · Lektion 5</p>
 <h1>Tiere und Gehege</h1><p class="lead">Block 1 · Lektion 5</p>
 <p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/1-5_de/Block%201%20Lesson%205%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
-<section class="card"><h2>Hühnergehege</h2><h2>Hühnergehege</h2>
-<h3>Schritt 1</h3>
+<section class="card"><h2>Hühnergehege</h2><h3>Schritt 1</h3>
 <p>Der Agent muss <strong>2</strong> Schichten aus <strong>9</strong> Blöcken <strong>Eisengitter</strong> setzen. Es gibt <strong>4</strong> Seiten, die <strong>Eisengitter</strong> bekommen sollen. Vergiss nicht, <code class="block">Agent, bewege dich nach oben</code> zu verwenden, um die zweite Ebene zu bauen.</p>
 <h3 class="hint">Tipp</h3>
 <p>Am Ende hast du <strong>3</strong> <code class="block">wiederhole</code>-Befehle, die ineinander liegen. Achte darauf, dass der Agent mehr als 64 Blöcke im Inventar hat!</p>
@@ -33,8 +32,7 @@
         agent.move(UP, 1)
     }
 })</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-5_de/chicken_coup</code></p></section>
-<section class="card"><h2>Vieh</h2><h2>Vieh</h2>
-<h3>Schritt 1</h3>
+<section class="card"><h2>Vieh</h2><h3>Schritt 1</h3>
 <p>Schau dir den Startcode an und versuche, ihn auszuführen. Dieser Code erlaubt es dir, den Agenten zu steuern, ohne Blöcke zu zählen. Schau dir den Weg an, den der Agent nehmen muss, und beende die Codesequenz mit den richtigen Drehungen für den Agenten. Achte darauf, dass der Agent die <strong>Goldplatte</strong> erreicht.</p>
 <figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;sheep&quot;, function () {
     while (!(agent.detect(AgentDetection.Block, FORWARD))) {
@@ -42,8 +40,7 @@
     }
     agent.turn(LEFT_TURN)
 })</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-5_de/cattle</code></p></section>
-<section class="card"><h2>Verscheuchen</h2><h2>Verscheuchen</h2>
-<h3>Schritt 1</h3>
+<section class="card"><h2>Verscheuchen</h2><h3>Schritt 1</h3>
 <p>Der Agent muss <strong>Stolperdraht</strong> setzen, damit die Wölfe nicht hineinkommen. Stelle <code class="block">Agent, setze Block</code> auf <strong>Stolperdraht</strong> und die Anzahl auf <strong>64</strong>. Verwende den <code class="block">solange</code>-Block und lege eine Bedingung hinein.</p>
 <h3 class="hint">Tipp</h3>
 <p>Denke daran, in deiner Bedingung <strong>nicht</strong> zu verwenden.</p>
@@ -60,8 +57,7 @@
         agent.move(FORWARD, 1)
     }
 })</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/1-5_de/hazing</code></p></section>
-<section class="card"><h2>Entferne das Blattwerk!</h2><h2>Entferne das Blattwerk!</h2>
-<h3>Schritt 1</h3>
+<section class="card"><h2>Entferne das Blattwerk!</h2><h3>Schritt 1</h3>
 <p>Der Agent muss <strong>8</strong> Blöcke Blattwerk zerstören, während er <strong>vorwärts</strong> geht. Es gibt <strong>16</strong> Reihen Blattwerk, die der Agent zerstören muss. Der Agent muss <code class="block">Agent, zerstöre vorwärts</code> und <code class="block">Agent, bewege dich vorwärts</code> <strong>8</strong>-mal ausführen.</p>
 <h3 class="hint">Tipp</h3>
 <figure><figcaption>Code</figcaption><pre><code>player.onChat(&quot;foliage&quot;, function () {
