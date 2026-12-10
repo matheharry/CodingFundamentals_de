@@ -10,6 +10,7 @@ import html
 import os
 import re
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
@@ -139,6 +140,12 @@ Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals
 """ % (html.escape(title), up, up, body, OWNER, REPO)
 
 
+def download_url(path):
+    """World files live outside docs/, so the download goes to GitHub."""
+    return 'https://github.com/%s/%s/raw/main/%s' % (
+        OWNER, REPO, urllib.parse.quote(path))
+
+
 def tutorial_link(folder, name):
     return ('https://minecraft.makecode.com/?ipc=1&inGame=1&lang=de&noRunOnX=1'
             '#tutorial:github:%s/%s/%s/%s' % (OWNER, REPO, folder, name))
@@ -150,7 +157,6 @@ def build():
 
     for folder, label, topic, world, page, names in LESSONS:
         world_path = '%s/%s' % (folder, world)
-        world_url = '<%s>' % world_path.replace(' ', '%20').replace('(', '%28').replace(')', '%29')
         found = [n for n in names
                  if os.path.isfile(os.path.join(ROOT, folder, n + '.md'))]
         rows.append(
@@ -161,13 +167,12 @@ def build():
                ('1 deutsches Tutorial' if len(found) == 1
                 else '%d deutsche Tutorials' % len(found)) if found
                else 'noch ohne deutsche Tutorials',
-               world_path.replace(' ', '%20').replace('(', '%28').replace(')', '%29'),
-               page))
+               download_url(world_path), page))
 
         parts = ['<p class="crumbs"><a href="index.html">Start</a> → %s</p>' % label,
                  '<h1>%s</h1><p class="lead">%s</p>' % (topic, label),
                  '<p><a href="%s">Welt herunterladen (.mcworld)</a></p>'
-                 % world_path.replace(' ', '%20').replace('(', '%28').replace(')', '%29')]
+                 % download_url(world_path)]
         if not found:
             parts.append('<p>Für diese Welt gibt es noch keine deutschen '
                          'Tutorial-Texte. Sie lädt im CodeBuilder weiterhin die '
