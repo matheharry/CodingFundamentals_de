@@ -27,8 +27,6 @@ Die Welten, Schilder, NPC-Dialoge und die Anleitungen im CodeBuilder sind auf De
 | Block 3 · Lektion 5 | Dachfarm und Rote Bete | [.mcworld laden](<3-5_de/Block 3 Lesson 5 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-3-5.html) |
 | Block 3 · Lektion 6 | Freies Bauen: Deine eigene Geschichte | [.mcworld laden](<3-6_de/Block 3 Lesson 6 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-3-6.html) |
 
-Die `.mcworld`-Dateien im Hauptordner sind die englischen Originale und bleiben als Vergleich liegen.
-
 ## Welt in Minecraft Education öffnen
 
 1. Lade die `.mcworld`-Datei herunter.

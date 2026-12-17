@@ -265,7 +265,6 @@ def build():
              '<ul><li><code>1-1_de</code> bis <code>1-6_de</code>, <code>2-1_de</code> bis <code>2-6_de</code>, '
              '<code>3-1_de</code>, <code>3-2_de</code>, <code>3-4_de</code> bis <code>3-6_de</code>: '
              'deutsche Welt und deutsche Anleitungen je Lektion (Block 3 Lektion 3 fehlt im Original)</li>'
-             '<li>die <code>.mcworld</code>-Dateien im Hauptordner: englische Originale</li>'
              '<li><code>tools/</code>: Werkzeuge zum Übersetzen und Prüfen der Welten</li>'
              '<li><code>docs/</code>: diese Website</li></ul>',
              '<h2>Rechte</h2>',
