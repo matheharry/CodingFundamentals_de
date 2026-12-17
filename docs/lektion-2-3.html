@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehlersuche auf Mond und Mars – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 2 · Lektion 3</p>
+<h1>Fehlersuche auf Mond und Mars</h1><p class="lead">Block 2 · Lektion 3</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/2-3_de/Block%202%20Lesson%203%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Finde den Stein</h2><h3>Schritt 1</h3>
+<p>Repariere diesen Code-Schnipsel. Der Agent muss Folgendes tun: sich <strong>4-mal nach links bewegen</strong>, <strong>nach unten zerstören</strong> und sich <strong>nach unten bewegen</strong>. Wenn der Agent <strong>vorn</strong> einen <strong>Steinblock erkennt</strong>, soll er „Found the stone!“ sagen, <strong>nach vorn zerstören</strong> und <strong>alles einsammeln</strong>. Wenn er den Stein <strong>nicht erkennt</strong>, soll der Agent „No stone here!“ sagen. Nach jeder Bewegung nach unten muss der Agent sich <strong>1 Block nach oben</strong> zur Oberfläche bewegen. Diese Aktivität muss <strong>4-mal</strong> wiederholt werden.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;stone&quot;, function () {
+    for (let index = 0; index &lt; 3; index++) {
+        agent.move(RIGHT, 4)
+        agent.destroy(DOWN)
+        agent.move(DOWN, 1)
+        if (agent.inspect(AgentInspection.Block, FORWARD) != STONE) {
+            player.say(&quot;Found the stone!&quot;)
+            agent.destroy(FORWARD)
+            agent.collectAll()
+        } else {
+            player.say(&quot;No stone here!&quot;)
+        }
+        agent.move(UP, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-3_de/activity_1</code></p></section>
+<section class="card"><h2>Tiefer Stein</h2><h3>Schritt 1</h3>
+<p>Repariere diesen Code-Schnipsel. Das Ziel für den Agenten ist: Er soll sich nach unten in die Oberfläche graben, bis er auf einen <strong>Goldblock</strong> auf der <strong>linken</strong> Seite trifft. Auf dem Weg nach unten erkennt der Agent, ob <strong>Stein</strong> vor ihm ist, und sammelt ihn ein.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;dig&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, LEFT) == AIR) {
+        agent.destroy(DOWN)
+        agent.move(DOWN, 1)
+            if (agent.inspect(AgentInspection.Block, FORWARD) != GRASS) {
+                player.say(&quot;Found the stone!&quot;)
+                agent.destroy(FORWARD)
+                agent.collectAll()
+        }
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-3_de/activity_2</code></p></section>
+<section class="card"><h2>Spüre den Rover auf</h2><h3>Schritt 1</h3>
+<p>Repariere diesen Code-Schnipsel. Das Ziel ist: Solange der Agent <strong>nach vorn prüft</strong> und dort <strong>keinen Quarzblock</strong> findet, muss er sich <strong>vorwärts bewegen</strong>. Wenn er <strong>unter</strong> sich einen <strong>Goldblock erkennt</strong>, muss er sich <strong>nach rechts drehen</strong>. Wenn er <strong>unter</strong> sich einen <strong>Eisenblock erkennt</strong>, muss er sich <strong>nach links drehen</strong>. Am Ende soll der Agent „Found the rover!“ sagen.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;rover&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != BLOCK_OF_QUARTZ) {
+            if (agent.inspect(AgentInspection.Block, UP) == GOLD_BLOCK) {
+            agent.turn(LEFT_TURN)
+        }
+            if (agent.inspect(AgentInspection.Block, RIGHT) == IRON_BLOCK) {
+            agent.turn(RIGHT_TURN)
+        }
+        agent.move(FORWARD, 1)
+    }
+    player.say(&quot;Found the rover!&quot;)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-3_de/activity_3</code></p></section>
+<section class="card"><h2>Repariere den Rover</h2><h3>Schritt 1</h3>
+<p>Repariere diesen Code-Schnipsel. Das Ziel ist: Solange der Agent einen Block <strong>prüft</strong> und dort <strong>keine Luft</strong> findet, muss er sich <strong>nach rechts bewegen</strong>. Wenn der Agent <strong>vorn</strong> den Block <strong>Lapislazuli</strong> findet, muss er sich <strong>nach rechts bewegen</strong>, <strong>nach links drehen</strong> und dann <strong>nach rechts bewegen</strong>. Danach soll der Agent „Found the break!“ sagen und <strong>vorn einen Redstoneblock platzieren</strong>.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;repair&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) == AIR) {
+        agent.move(RIGHT, 1)
+        if (agent.inspect(AgentInspection.Block, FORWARD) == LAPIS_LAZULI_BLOCK) {
+            agent.move(RIGHT, 1)
+            agent.turn(RIGHT_TURN)
+            agent.move(LEFT, 1)
+        }
+    }
+    player.say(&quot;Found the break!&quot;)
+    agent.setItem(GRASS, 1, 1)
+    agent.place(FORWARD)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-3_de/activity_4</code></p></section>
+<section class="card"><h2>Holodeck</h2><h3>Schritt 1</h3>
+<p>Nutze dieses Holodeck, um deine Fähigkeiten zu schärfen!</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;3&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_BLOCK) {
+        if (!(agent.detect(AgentDetection.Block, FORWARD))) {
+            agent.move(FORWARD, 1)
+        } else {
+            agent.turn(LEFT_TURN)
+        }
+    }
+    agent.destroy(FORWARD)
+    agent.collectAll()
+    agent.setItem(GRASS, 1, 1)
+agent.place(FORWARD)
+agent.till(FORWARD)
+agent.collect(IRON_SHOVEL)
+agent.setSlot(1)
+agent.transfer(1, 1, 2)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-3_de/activity_5</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilder Westen: Goldrausch und Rathaus – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 3 · Lektion 4</p>
+<h1>Wilder Westen: Goldrausch und Rathaus</h1><p class="lead">Block 3 · Lektion 4</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/3-4_de/Block%203%20Lesson%204%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Baue die Rohstoffe ab!</h2><h3>Schritt 1</h3>
+<p>Der Agent muss <strong>Golderz</strong>- und <strong>Eisenerz</strong>-Blöcke abbauen. Erstelle mehrere <code class="block">bei Chat</code>-Befehle, mit denen du den Agenten in verschiedene Richtungen steuerst, zum Beispiel <strong>forward</strong>, <strong>back</strong> und <strong>right</strong>. Statt festzulegen, wie weit der Agent gehen soll, kannst du Variablen verwenden. Wenn du den Befehl im Chat eingibst, schreibe <strong>forward</strong> und <strong>eine Zahl</strong>, zum Beispiel <strong>forward 5</strong>, wenn der Agent sich <strong>5 Schritte vorwärts bewegen</strong> soll. So kannst du jederzeit ändern, wie viele Schritte der Agent geht, ohne den Code zu ändern.</p>
+<p>### ~ tutorialHint Vergiss nicht, die Blöcke <code class="block">Agent, zerstöre</code> und <code class="block">Agent, sammle alles ein</code> hinzuzufügen, damit der Agent die Mineralien abbaut.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;forward&quot;, function (num1) {
+    agent.move(FORWARD, num1)
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;right&quot;, function (num1) {
+    agent.turn(RIGHT_TURN)
+    agent.move(FORWARD, num1)
+})
+player.onChat(&quot;back&quot;, function (num1) {
+    agent.turn(RIGHT_TURN)
+    agent.turn(RIGHT_TURN)
+    agent.move(FORWARD, num1)
+})
+player.onChat(&quot;left&quot;, function (num1) {
+    agent.turn(LEFT_TURN)
+    agent.move(FORWARD, num1)
+})
+player.onChat(&quot;collect&quot;, function () {
+    agent.destroy(DOWN)
+    agent.collectAll()
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-4_de/activity_1</code></p></section>
+<section class="card"><h2>Baue ein erstes Haus!</h2><h3>Schritt 1</h3>
+<p>Nutze den vorgegebenen Beispielcode, um 1 Reihe Blöcke zu setzen. Dann muss der Agent das Gleiche <strong>4-mal</strong> wiederholen, sich danach <code class="block">Agent, bewege dich nach oben</code> bewegen und es erneut <strong>wiederholen</strong>. Nimm die Variable <code class="block">höhe</code> und füge sie in den <code class="block">wiederhole</code>-Block ein. Mit diesem Code baust du <strong>1</strong> Haus.</p>
+<p>### ~ tutorialHint Vergiss nicht, beim Eingeben des Befehls im Chat deine Zahlen anzugeben, zum Beispiel <strong>house 2 5</strong>.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code> player.onChat(&quot;house&quot;, function (height, size) {
+    for (let index = 0; index &lt; size; index++) {
+        agent.setItem(STONE, 1, 1)
+        agent.place(DOWN)
+        agent.move(FORWARD, 1)
+    }
+    agent.turn(RIGHT_TURN)
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;build-simple&quot;, function (size, height) {
+    for (let index = 0; index &lt; height; index++) {
+        for (let index = 0; index &lt; 4; index++) {
+            for (let index = 0; index &lt; size; index++) {
+                agent.setItem(STONE, 1, 1)
+                agent.place(DOWN)
+                agent.move(FORWARD, 1)
+            }
+            agent.turn(RIGHT_TURN)
+        }
+        agent.move(UP, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-4_de/activity_2</code></p></section>
+<section class="card"><h2>Baue ein Rathaus!</h2><h3>Schritt 1</h3>
+<p>Nutze <strong>Stein</strong> als Baumaterial, erstelle <strong>3</strong> <code class="block">Variablen</code> und nenne sie <strong>width</strong>, <strong>length</strong> und <strong>height</strong>. Stelle die <code class="block">Variablen</code> auf die richtigen Werte. Vergiss nicht, deine Variablen dem Befehl <code class="block">bei Chat</code> hinzuzufügen.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;town_hall&quot;, function (length, width, height) {
+    for (let index = 0; index &lt; height; index++) {
+        for (let index = 0; index &lt; 2; index++) {
+            for (let index = 0; index &lt; length; index++) {
+                agent.setItem(STONE, 1, 1)
+                agent.place(DOWN)
+                agent.move(FORWARD, 1)
+            }
+            agent.turn(RIGHT_TURN)
+            for (let index = 0; index &lt; width; index++) {
+                agent.setItem(STONE, 1, 1)
+                agent.place(DOWN)
+                agent.move(FORWARD, 1)
+            }
+            agent.turn(RIGHT_TURN)
+        }
+        agent.move(UP, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-4_de/activity_3</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

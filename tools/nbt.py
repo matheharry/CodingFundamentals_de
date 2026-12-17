@@ -82,24 +82,43 @@ def parse_compound_body(b):
     return items, consumed
 
 
-def serialize_compound(items):
-    """full NBT root: TAG_Compound with empty name"""
-    return bytes([10, 0, 0]) + serialize_payload(10, items)
+def serialize_compound(items, root_name=b''):
+    """full NBT root: TAG_Compound with the given name (usually empty)"""
+    return (bytes([10]) + struct.pack('<H', len(root_name)) + root_name
+            + serialize_payload(10, items))
+
+
+def _parse_level_body(blob):
+    """-> (version, root_name, items) of a level.dat blob"""
+    version, length = struct.unpack_from('<II', blob, 0)
+    body = blob[8:8 + length]
+    if len(body) != length or body[:1] != bytes([10]):
+        raise SystemExit('level.dat: no root compound')
+    nlen = struct.unpack_from('<H', body, 1)[0]
+    root_name = body[3:3 + nlen]
+    items, _consumed = parse_payload(body, 3 + nlen, 10)
+    if serialize_compound(items, root_name) != body:
+        raise SystemExit('level.dat: NBT roundtrip mismatch, refusing to touch it')
+    return version, root_name, items
 
 
 # ---------------------------------------------------------------- level.dat --
+class LevelRoot(list):
+    """compound items plus the root tag name (some worlds call it 'Data')"""
+    root_name = b''
+
+
 def read_level_dat(path):
-    blob = open(path, 'rb').read()
-    version, length = struct.unpack_from('<II', blob, 0)
-    body = blob[8:8 + length]
-    items, consumed = parse_payload(body, 3, 10)   # skip tag byte + empty name
-    if serialize_compound(items) != body:
-        raise SystemExit('level.dat: NBT roundtrip mismatch, refusing to touch it')
-    return version, items
+    with open(path, 'rb') as fh:
+        blob = fh.read()
+    version, root_name, items = _parse_level_body(blob)
+    root = LevelRoot(items)
+    root.root_name = root_name
+    return version, root
 
 
 def write_level_dat(path, version, items):
-    body = serialize_compound(items)
+    body = serialize_compound(items, getattr(items, 'root_name', b''))
     with open(path, 'wb') as fh:
         fh.write(struct.pack('<II', version, len(body)) + body)
 

@@ -124,6 +124,73 @@ def iter_table(path):
                 yield k, v
 
 
+LOG_BLOCK = 32768
+
+
+def iter_log(path):
+    """yield (internal_key, value) from a LevelDB write-ahead log (.log).
+
+    A log file is a sequence of 32 KiB blocks with 7-byte record headers
+    (crc32, length, type).  Logical records are reassembled from FULL or
+    FIRST/MIDDLE/LAST fragments.  A record is one write batch: 8 byte
+    sequence, 4 byte count, then put/delete entries with varint lengths.
+    """
+    with open(path, 'rb') as fh:
+        data = fh.read()
+    records, pending, pos, n = [], b'', 0, len(data)
+    while pos + 7 <= n:
+        block_left = LOG_BLOCK - (pos % LOG_BLOCK)
+        if block_left <= 7:
+            pos += block_left
+            continue
+        length, rtype = struct.unpack_from('<HB', data, pos + 4)
+        pos += 7
+        if rtype == 0 and length == 0:
+            pos += block_left - 7
+            continue
+        frag = data[pos:pos + length]
+        pos += length
+        if rtype == 1:                      # FULL
+            records.append(frag)
+            pending = b''
+        elif rtype == 2:                    # FIRST
+            pending = frag
+        elif rtype == 3:                    # MIDDLE
+            pending += frag
+        elif rtype == 4:                    # LAST
+            pending += frag
+            records.append(pending)
+            pending = b''
+        else:
+            raise ValueError('unknown log record type %d in %s' % (rtype, path))
+    if pending:
+        raise ValueError('unterminated log record in %s' % path)
+    for rec in records:
+        if len(rec) < 12:
+            raise ValueError('short write batch in %s' % path)
+        seq, count = struct.unpack_from('<QI', rec, 0)
+        i = 12
+        for _ in range(count):
+            tag = rec[i]
+            i += 1
+            klen, i = uvarint(rec, i)
+            key = rec[i:i + klen]
+            i += klen
+            if tag == 1:
+                vlen, i = uvarint(rec, i)
+                value = rec[i:i + vlen]
+                i += vlen
+            elif tag == 0:
+                value = b''
+            else:
+                raise ValueError('bad write batch tag %d in %s' % (tag, path))
+            trailer = struct.pack('<Q', (seq << 8) | tag)
+            seq += 1
+            yield key + trailer, value
+        if i != len(rec):
+            raise ValueError('trailing bytes in write batch of %s' % path)
+
+
 def split_key(internal_key):
     """-> (user_key, sequence, type) with type 1=value, 0=deletion"""
     user, trailer = internal_key[:-8], internal_key[-8:]

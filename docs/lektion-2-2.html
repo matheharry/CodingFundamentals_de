@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sammeln im Weltraum – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 2 · Lektion 2</p>
+<h1>Sammeln im Weltraum</h1><p class="lead">Block 2 · Lektion 2</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/2-2_de/Block%202%20Lesson%202%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Umgebung</h2><h3>Schritt 1</h3>
+<p>Solange der Agent <strong>unter</strong> sich einen Block <strong>erkennt</strong>, muss er vorwärts gehen. Wenn der Agent den Block <strong>unter</strong> sich <strong>prüft</strong> und <strong>Luft</strong> findet, nutze den <code class="block">sag</code>-Befehl, um <strong>Krater gefunden!</strong> zu sagen.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;crater&quot;, function () {
+            player.say(&quot;Crater found!&quot;)
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;1&quot;, function () {
+    while (agent.detect(AgentDetection.Block, DOWN)) {
+        agent.move(FORWARD, 1)
+    }
+    if (agent.inspect(AgentInspection.Block, DOWN) == AIR) {
+        player.say(&quot;Crater found!&quot;)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-2_de/find_crater</code></p></section>
+<section class="card"><h2>Finde die Probe!</h2><h3>Schritt 1</h3>
+<p><strong>Solange</strong> der Agent den Block <strong>unter</strong> sich <strong>prüft</strong> und <strong>kein blaues Eis</strong> findet, programmierst du den Agenten so, dass er <strong>zerstört</strong> und sich <strong>nach unten bewegt</strong>. Wenn der Agent das <strong>blaue Eis</strong> findet, muss er <strong>nach unten zerstören</strong> und die Probe <strong>einsammeln</strong>.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;ice&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, DOWN) != ICE) {
+        agent.destroy(DOWN)
+        agent.move(DOWN, 1)
+    }
+    agent.destroy(DOWN)
+    agent.collectAll()
+
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-2_de/locate_sample</code></p></section>
+<section class="card"><h2>Erreiche Magma</h2><h3>Schritt 1</h3>
+<p>Programmiere den Agenten so, dass er sich <strong>vorwärts bewegt</strong>. Solange der Agent den Block <strong>unter</strong> sich <strong>prüft</strong> und er <strong>kein Magma</strong> ist, muss der Agent sich <strong>nach unten bewegen</strong>.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;magma&quot;, function () {
+    agent.move(FORWARD, 1)
+    while (agent.inspect(AgentInspection.Block, DOWN) != MAGMA_BLOCK) {
+        agent.move(DOWN, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-2_de/find_surface</code></p></section>
+<section class="card"><h2>Eisen</h2><h3>Schritt 1</h3>
+<p>Solange der Agent den Block <strong>unter</strong> sich prüft und der Block <strong>kein Eisenerz</strong> ist, muss der Agent <strong>vorwärts gehen</strong>. Wenn der Agent <strong>vorn</strong> einen Block <strong>erkennt</strong>, muss er <strong>nach vorn zerstören</strong>. Wenn der Agent Eisen findet, programmiere ihn so, dass er es <strong>einsammelt</strong>. Beachte: Um einen Block einzusammeln, muss der Agent ihn zuerst zerstören.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;4&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, DOWN) != IRON_ORE) {
+        if (agent.detect(AgentDetection.Block, FORWARD)) {
+            agent.destroy(FORWARD)
+        }
+        agent.move(FORWARD, 1)
+    }
+    player.say(&quot;Found the iron ore!&quot;)
+    agent.destroy(DOWN)
+    agent.collectAll()
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-2_de/help_agent</code></p></section>
+<section class="card"><h2>Holodeck</h2><h3>Schritt 1</h3>
+<p>Nutze dieses Holodeck, um deine Fähigkeiten zu schärfen!</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;3&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_BLOCK) {
+        if (!(agent.detect(AgentDetection.Block, FORWARD))) {
+            agent.move(FORWARD, 1)
+        } else {
+            agent.turn(LEFT_TURN)
+        }
+    }
+    agent.destroy(FORWARD)
+    agent.collectAll()
+    agent.setItem(GRASS, 1, 1)
+agent.place(FORWARD)
+agent.till(FORWARD)
+agent.collect(IRON_SHOVEL)
+agent.setSlot(1)
+agent.transfer(1, 1, 2)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-2_de/gathering</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

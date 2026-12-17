@@ -200,11 +200,18 @@ def db_files(root):
     return sorted(glob.glob(os.path.join(root, 'db', '*.ldb')))
 
 
+def db_logs(root):
+    return sorted(f for f in glob.glob(os.path.join(root, 'db', '*.log'))
+                  if os.path.getsize(f))
+
+
 def db_pairs(root):
-    """merge all .ldb files of a world: newest sequence number wins"""
+    """merge all .ldb files and write-ahead logs of a world: newest wins"""
     best = {}
-    for f in db_files(root):
-        for internal, value in ldb.iter_table(f):
+    sources = [(f, ldb.iter_table) for f in db_files(root)]
+    sources += [(f, ldb.iter_log) for f in db_logs(root)]
+    for f, reader in sources:
+        for internal, value in reader(f):
             user, seq, typ = ldb.split_key(internal)
             if user not in best or seq >= best[user][0]:
                 best[user] = (seq, None if typ == 0 else value)
@@ -319,12 +326,7 @@ def surface(root):
 
     files = db_files(root)
     info['db']['ldb_files'] = [os.path.basename(f) for f in files]
-    logs = [f for f in glob.glob(os.path.join(root, 'db', '*.log')) if os.path.getsize(f)]
-    if logs:
-        info['warnings'].append(
-            'non-empty write-ahead log present (%s): recent writes are not covered '
-            'by the .ldb files; open the world once in game first'
-            % ', '.join(os.path.basename(f) for f in logs))
+    info['db']['log_files'] = [os.path.basename(f) for f in db_logs(root)]
     if not files:
         info['warnings'].append('no .ldb files found - is this a Minecraft world?')
         return info
@@ -646,7 +648,7 @@ def cmd_build(args):
 
     # -- savegame text -------------------------------------------------------
     if nbt_strings or nbt_substrings or block_entity or block_subs or raw_equal:
-        if not db_files(stage):
+        if not db_files(stage) and not db_logs(stage):
             raise SystemExit('no .ldb files to edit')
         pairs = db_pairs(stage)
         before = len(pairs)

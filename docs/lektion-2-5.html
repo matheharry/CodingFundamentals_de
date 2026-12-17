@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uranus und Neptun – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 2 · Lektion 5</p>
+<h1>Uranus und Neptun</h1><p class="lead">Block 2 · Lektion 5</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/2-5_de/Block%202%20Lesson%205%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Planetenbesuch</h2><h3>Schritt 1</h3>
+<p>Wähle den richtigen Code zum Ausführen aus! Du hast nur einen Versuch, sei also vorsichtig!</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;1&quot;, function () {
+    for (let index = 0; index &lt; 28; index++) {
+        if (agent.detect(AgentDetection.Block, FORWARD) || (agent.detect(AgentDetection.Block, LEFT) || agent.detect(AgentDetection.Block, RIGHT))) {
+            agent.destroy(FORWARD)
+            agent.destroy(LEFT)
+            agent.destroy(RIGHT)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+    agent.turn(RIGHT_TURN)
+    for (let index = 0; index &lt; 8; index++) {
+        if (agent.detect(AgentDetection.Block, FORWARD) || (agent.detect(AgentDetection.Block, LEFT) || agent.detect(AgentDetection.Block, RIGHT))) {
+            agent.destroy(FORWARD)
+            agent.destroy(LEFT)
+            agent.destroy(RIGHT)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+    agent.turn(RIGHT_TURN)
+    for (let index = 0; index &lt; 24; index++) {
+        if (agent.detect(AgentDetection.Block, FORWARD) || (agent.detect(AgentDetection.Block, LEFT) || agent.detect(AgentDetection.Block, RIGHT))) {
+            agent.destroy(FORWARD)
+            agent.destroy(LEFT)
+            agent.destroy(RIGHT)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+})
+player.onChat(&quot;2&quot;, function () {
+    for (let index = 0; index &lt; 10; index++) {
+        for (let index = 0; index &lt; 4; index++) {
+            for (let index = 0; index &lt; 4; index++) {
+                agent.move(FORWARD, 1)
+                agent.setItem(PLANKS_OAK, 1, 1)
+                agent.place(DOWN)
+            }
+            agent.turn(RIGHT_TURN)
+        }
+        agent.move(UP, 1)
+    }
+})
+player.onChat(&quot;3&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_ORE) {
+        if (agent.detect(AgentDetection.Block, FORWARD)) {
+            agent.destroy(FORWARD)
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == GOLD_ORE) {
+            agent.turn(RIGHT_TURN)
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == IRON_ORE) {
+            agent.turn(LEFT_TURN)
+        }
+        agent.move(FORWARD, 1)
+    }
+    player.say(&quot;Found Ore Deposit!&quot;)
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;1&quot;, function () {
+    for (let index = 0; index &lt; 28; index++) {
+        if (agent.detect(AgentDetection.Block, FORWARD) || (agent.detect(AgentDetection.Block, LEFT) || agent.detect(AgentDetection.Block, RIGHT))) {
+            agent.destroy(FORWARD)
+            agent.destroy(LEFT)
+            agent.destroy(RIGHT)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+    agent.turn(RIGHT_TURN)
+    for (let index = 0; index &lt; 8; index++) {
+        if (agent.detect(AgentDetection.Block, FORWARD) || (agent.detect(AgentDetection.Block, LEFT) || agent.detect(AgentDetection.Block, RIGHT))) {
+            agent.destroy(FORWARD)
+            agent.destroy(LEFT)
+            agent.destroy(RIGHT)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+    agent.turn(RIGHT_TURN)
+    for (let index = 0; index &lt; 24; index++) {
+        if (agent.detect(AgentDetection.Block, FORWARD) || (agent.detect(AgentDetection.Block, LEFT) || agent.detect(AgentDetection.Block, RIGHT))) {
+            agent.destroy(FORWARD)
+            agent.destroy(LEFT)
+            agent.destroy(RIGHT)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+})
+player.onChat(&quot;2&quot;, function () {
+    for (let index = 0; index &lt; 10; index++) {
+        for (let index = 0; index &lt; 4; index++) {
+            for (let index = 0; index &lt; 4; index++) {
+                agent.move(FORWARD, 1)
+                agent.setItem(PLANKS_OAK, 1, 1)
+                agent.place(DOWN)
+            }
+            agent.turn(RIGHT_TURN)
+        }
+        agent.move(UP, 1)
+    }
+})
+player.onChat(&quot;3&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_ORE) {
+        if (agent.detect(AgentDetection.Block, FORWARD)) {
+            agent.destroy(FORWARD)
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == GOLD_ORE) {
+            agent.turn(RIGHT_TURN)
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == IRON_ORE) {
+            agent.turn(LEFT_TURN)
+        }
+        agent.move(FORWARD, 1)
+    }
+    player.say(&quot;Found Ore Deposit!&quot;)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-5_de/activity-1</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

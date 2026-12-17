@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freies Bauen im Weltraum – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 2 · Lektion 6</p>
+<h1>Freies Bauen im Weltraum</h1><p class="lead">Block 2 · Lektion 6</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/2-6_de/Block%202%20Lesson%206%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Gemeinsame Aufgabe</h2><h3>Schritt 1</h3>
+<p>Wähle die Blöcke aus, die du für die Arbeit im Weltraum brauchst. Du findest dort alle Blöcke, die wir in den Lektionen benutzt haben.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;run&quot;, function () {
+    agent.turn(LEFT_TURN)
+    agent.move(FORWARD, 1)
+    while (!(agent.detect(AgentDetection.Block, FORWARD))) {
+
+    }
+    agent.place(FORWARD)
+    agent.destroy(FORWARD)
+    agent.setItem(GRASS, 1, 1)
+    for (let index = 0; index &lt; 4; index++) {
+
+    }
+    while (agent.inspect(AgentInspection.Block, DOWN) != PACKED_ICE) {
+        if (agent.inspect(AgentInspection.Block, DOWN) == IRON_ORE || agent.inspect(AgentInspection.Block, DOWN) == GOLD_ORE) {
+            agent.turn(LEFT_TURN)
+            agent.destroy(DOWN)
+            agent.collectAll()
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == DIAMOND_ORE || agent.inspect(AgentInspection.Block, DOWN) == EMERALD_ORE) {
+            agent.turn(RIGHT_TURN)
+            agent.destroy(DOWN)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+})
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-6_de/space</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

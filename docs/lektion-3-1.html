@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitreise: Tests vor dem Zeittor – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 3 · Lektion 1</p>
+<h1>Zeitreise: Tests vor dem Zeittor</h1><p class="lead">Block 3 · Lektion 1</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/3-1_de/Block%203%20Lesson%201%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Lavaschwimmen</h2><h3>Schritt 1</h3>
+<p>Deine Aufgabe ist es, mit <code class="block">schwimmen</code> durch den Lavasee zu schwimmen. Versuche, <code class="block">Feuerresistenz anwenden</code> auf den <strong>nächsten Spieler</strong> anzuwenden.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onTravelled(SWIM_LAVA, function () {
+    mobs.applyEffect(FIRE_RESISTANCE, mobs.target(NEAREST_PLAYER), 10, 1)
+    mobs.clearEffect(mobs.target(NEAREST_PLAYER))
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-1_de/activity_1</code></p></section>
+<section class="card"><h2>Der Aufstieg</h2><h3>Schritt 1</h3>
+<p>Deine Aufgabe ist es, mit <code class="block">hoch springen</code> sehr hoch zu springen, um in den unerreichbaren Bereich zu klettern.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>loops.forever(function () {
+    mobs.applyEffect(JUMP_BOOST, mobs.target(NEAREST_PLAYER), 10, 1)
+    mobs.clearEffect(mobs.target(NEAREST_PLAYER))
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-1_de/activity_2</code></p></section>
+<section class="card"><h2>Bauen</h2><h3>Schritt 1</h3>
+<p>Gib dir selbst mit <code class="block">gib</code> mindestens <strong>34 Smaragdblöcke</strong>. Erstelle eine neue <code class="block">variable</code> und nenne sie <strong>count</strong>. Hol dir einen <code class="block">bei Block platziert</code>-Block und stelle ihn auf <strong>Smaragd</strong>. Ziehe den <code class="block">ändere count</code>-Block in den <code class="block">bei Block platziert</code>-Block und füge einen <code class="block">sag</code>-Block hinzu. Füge <code class="block">count</code> in den <code class="block">sag</code>-Block ein. So zählt das Spiel jedes Mal mit, wenn du einen Block setzt.</p>
+<p>### ~ tutorialhint</p>
+<p>Du kannst Eisen, Gold, Smaragd oder Diamant auswählen.</p>
+<figure><figcaption>Code</figcaption><pre><code>let count = 0
+blocks.onBlockPlaced(EMERALD_BLOCK, function () {
+    count += 1
+    player.say(count)
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>blocks.onBlockBroken(STONE, function () {
+    count += 1
+    player.say(count)
+})
+let count = 0
+mobs.give(
+mobs.target(NEAREST_PLAYER),
+STONE,
+1
+)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-1_de/activity_3</code></p></section>
+<section class="card"><h2>Veränder die Welt!</h2><h3>Schritt 1</h3>
+<p>Nutze das Ereignis <code class="block">bei Bewegung</code>, um einen Block an den <code class="block">Welt</code>-Koordinaten <strong>100, 68, 100</strong> zu setzen. Erstelle eine <code class="block">variable</code> und nenne sie <strong>count</strong>. Ziehe den <code class="block">ändere count um 1</code>-Block und einen <code class="block">platziere</code>-Block mit der Variablen <code class="block">count</code> dazu. So wird der Wert um 1 erhöht und ein Block gesetzt, der zu dieser Block-ID gehört: 1=Stein, 2=Gras, 3=Erde usw. Nutze ein anderes Ereignis, zum Beispiel <code class="block">bei Fall</code>, um den Block zurückzusetzen. Ziehe dazu <code class="block">setze count</code> auf <strong>0</strong>, um die Zählung neu zu starten, und füge einen <code class="block">platziere</code>-Block mit der Variablen <code class="block">count</code> an denselben Weltkoordinaten hinzu. So wird der Block jedes Mal zurückgesetzt, wenn du in der Welt springst.</p>
+<p>### ~ tutorialhint Vergiss nicht, <code class="block">Welt</code>-Positionen zu verwenden, um die Koordinaten anzugeben.</p>
+<figure><figcaption>Code</figcaption><pre><code>let count = 0
+player.onTravelled(WALK, function () {
+    count += 1
+    blocks.place(count, world(100, 68, 100))
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>let count = 0
+player.onTravelled(WALK, function () {
+    count += 1
+    blocks.place(count, world(100, 68, 100))
+})
+player.onTravelled(FALL, function () {
+    count = 0
+    blocks.place(count, world(100, 68, 100))
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-1_de/activity_4</code></p></section>
+<section class="card"><h2>Lass es regnen!</h2><h3>Schritt 1</h3>
+<p>Lass es regnen, während du in Minecraft tanzt! Dafür brauchst du mehrere Ereignisse. 1. Erstelle deine Variablen, zum Beispiel <strong>walk</strong>, <strong>jump</strong> und/oder <strong>break</strong>. 2. Wähle die Ereignisse aus, zum Beispiel <code class="block">bei Fall</code> und <code class="block">bei Bewegung</code>. 3. Setze deine neuen <code class="block">variables</code> in jedem passenden Ereignisblock auf <code class="block">wahr</code>. 4. Nutze einen <code class="block">für immer</code>-Block und ziehe eine <code class="block">wenn</code>-Abfrage hinein. Setze deine Bedingungen auf <code class="block">wahr</code> und füge einen <code class="block">Wetter</code>-Block hinzu, der auf <strong>Regen</strong> gestellt ist.</p>
+<p>### ~ tutorialHint</p>
+<figure><figcaption>Code</figcaption><pre><code>let walk = false
+player.onTravelled(WALK, function () {
+    walk = true
+})
+loops.forever(function () {
+    if (walk == true &amp;&amp; &quot;&quot; == &quot;&quot;) {
+
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>let climb = false
+let walk = false
+let _break = false
+player.onTravelled(CLIMB, function () {
+    climb = true
+})
+player.onTravelled(WALK, function () {
+    walk = true
+})
+blocks.onBlockBroken(STONE, function () {
+    _break = true
+})
+loops.forever(function () {
+    if (walk == true &amp;&amp; climb == (true &amp;&amp; _break == true)) {
+        gameplay.setWeather(RAIN)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-1_de/activity_5</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

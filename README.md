@@ -16,6 +16,16 @@ Die Welten, Schilder, NPC-Dialoge und die Anleitungen im CodeBuilder sind auf De
 | Block 1 · Lektion 5 | Tiere und Gehege | [.mcworld laden](<1-5_de/Block 1 Lesson 5 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-5.html) |
 | Block 1 · Lektion 6 | Gemeinsame Aufgabe | [.mcworld laden](<1-6_de/Block 1 Lesson 6 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-1-6.html) |
 | Block 2 · Lektion 1 | Erkennen und Bauen | [.mcworld laden](<2-1_de/Block 2 Lesson 1 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-2-1.html) |
+| Block 2 · Lektion 2 | Sammeln im Weltraum | [.mcworld laden](<2-2_de/Block 2 Lesson 2 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-2-2.html) |
+| Block 2 · Lektion 3 | Fehlersuche auf Mond und Mars | [.mcworld laden](<2-3_de/Block 2 Lesson 3 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-2-3.html) |
+| Block 2 · Lektion 4 | Von Ganymed bis Saturn | [.mcworld laden](<2-4_de/Block 2 Lesson 4 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-2-4.html) |
+| Block 2 · Lektion 5 | Uranus und Neptun | [.mcworld laden](<2-5_de/Block 2 Lesson 5 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-2-5.html) |
+| Block 2 · Lektion 6 | Freies Bauen im Weltraum | [.mcworld laden](<2-6_de/Block 2 Lesson 6 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-2-6.html) |
+| Block 3 · Lektion 1 | Zeitreise: Tests vor dem Zeittor | [.mcworld laden](<3-1_de/Block 3 Lesson 1 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-3-1.html) |
+| Block 3 · Lektion 2 | Zeitreise in die Urzeit | [.mcworld laden](<3-2_de/Block 3 Lesson 2 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-3-2.html) |
+| Block 3 · Lektion 4 | Wilder Westen: Goldrausch und Rathaus | [.mcworld laden](<3-4_de/Block 3 Lesson 4 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-3-4.html) |
+| Block 3 · Lektion 5 | Dachfarm und Rote Bete | [.mcworld laden](<3-5_de/Block 3 Lesson 5 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-3-5.html) |
+| Block 3 · Lektion 6 | Freies Bauen: Deine eigene Geschichte | [.mcworld laden](<3-6_de/Block 3 Lesson 6 (Deutsch).mcworld>) | [ansehen](https://matheharry.github.io/CodingFundamentals_de/lektion-3-6.html) |
 
 Die `.mcworld`-Dateien im Hauptordner sind die englischen Originale und bleiben als Vergleich liegen.
 
@@ -38,15 +48,15 @@ https://minecraft.makecode.com/?ipc=1&inGame=1&lang=de&noRunOnX=1
 
 Eine Änderung an einer Markdown-Datei ändert damit den Text im CodeBuilder. MakeCode zwischenspeichert Anleitungen. Ein neues Release im Repository hilft, wenn eine Änderung nicht erscheint.
 
-Wichtig für neue Texte: MakeCode lädt die Dateien aus einem **Release** des Repositories. Jedes Tutorial steht in der Dateiliste von `pxt.json`. Nach einer neuen Datei also `pxt.json` ergänzen, committen und ein neues Release anlegen (Tag `v1.0.1`, `v1.0.2` …).
+Wichtig für neue Texte: MakeCode lädt die Dateien aus einem **Release** des Repositories. Jedes Tutorial steht in der Dateiliste von `pxt.json`. Nach einer neuen Datei also `pxt.json` ergänzen, committen und ein neues Release anlegen (Tag `v1.1.0`, `v1.1.1` …).
 
-Alle sieben Welten haben jetzt deutsche Anleitungen.
+Alle siebzehn Welten haben jetzt deutsche Anleitungen. Block 3 Lektion 3 gibt es im Original nicht.
 
 ## Aufbau des Projekts
 
 | Ordner | Inhalt |
 | --- | --- |
-| `1-1_de` … `1-6_de`, `2-1_de` | deutsche Welt, deutsche Anleitungen und Unterrichtsmaterial je Lektion |
+| `1-1_de` … `1-6_de`, `2-1_de` … `2-6_de`, `3-1_de`, `3-2_de`, `3-4_de` … `3-6_de` | deutsche Welt, deutsche Anleitungen und Unterrichtsmaterial je Lektion |
 | `tools/` | Werkzeuge zum Übersetzen und Prüfen der Welten |
 | `docs/` | die Website (GitHub Pages) |
 

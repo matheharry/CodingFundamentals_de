@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dachfarm und Rote Bete – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 3 · Lektion 5</p>
+<h1>Dachfarm und Rote Bete</h1><p class="lead">Block 3 · Lektion 5</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/3-5_de/Block%203%20Lesson%205%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Pflanze einen Samen!</h2><h3>Schritt 1</h3>
+<p>Sprich zuerst mit dem Agenten, um sein Inventar zu öffnen, und gib ihm die Samen. Erstelle dann einen Befehl <code class="block">bei Chat</code> und füge <code class="block">Agent, bearbeite vorwärts</code> und <code class="block">Agent, platziere vorwärts</code> hinzu.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;plantSeed&quot;, function () {
+    agent.till(FORWARD)
+    agent.place(FORWARD)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-5_de/activity_1</code></p></section>
+<section class="card"><h2>Baue ein Rathaus!</h2><h3>Schritt 1</h3>
+<p>Wir haben eine Funktion <strong>plantSeed</strong> für dich erstellt. Sie ist einfach der Code aus der vorherigen Aktivität. Ziehe jetzt einen Befehl <code class="block">bei Chat</code> in den Arbeitsbereich und nenne ihn <strong>run</strong>. Füge eine <code class="block">wiederhole</code>-Schleife hinzu, klicke auf den Bereich <strong>Erweitert</strong>, dann auf <strong>Funktionen</strong>, und ziehe die Funktion <code class="block">rufe plantSeed auf</code> in deine Schleife. Zähle, wie oft der Agent die Funktion <strong>plantSeed</strong> wiederholen muss.</p>
+<p>### ~ tutorialHint Funktionen findest du im Bereich <strong>Erweitert</strong>. Es ist auch gut, Notizen zum Code zu hinterlassen, so wie wir es für dich bei den Funktionen getan haben.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>/**
+ * A function allows you to easily reuse code.
+ */
+function plantSeed () {
+    agent.till(FORWARD)
+    agent.move(FORWARD, 1)
+    agent.place(DOWN)
+}</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;plantSection&quot;, function () {
+    for (let index = 0; index &lt; 11; index++) {
+        plantSeed()
+    }
+    agent.move(FORWARD, 1)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-5_de/activity_2</code></p></section>
+<section class="card"><h2>Rote Bete pflanzen!</h2><h3>Schritt 1</h3>
+<p>Zwei Funktionen <strong>plantSeed</strong> und <strong>plantSection</strong> stehen für dich bereit. Erstelle einen neuen Befehl <code class="block">bei Chat</code> und rufe darin <code class="block">rufe plantSection auf</code> auf. Füge eine <code class="block">wenn</code>-Abfrage hinzu, die prüft, ob <code class="block">Agent, prüfe Block unten</code>. Wenn der Block unten <code class="block">Lapislazuli</code> ist, muss der Agent sich <code class="block">Agent, dreh dich nach rechts</code>, <code class="block">Agent, bewege dich vorwärts</code> und noch einmal <code class="block">Agent, dreh dich nach rechts</code>. <code class="block">Sonst</code> prüft der Agent <code class="block">Agent, prüfe den Block unten</code>, und wenn es <code class="block">Quarzblock</code> ist, muss der Agent sich <code class="block">Agent, dreh dich nach links</code>, <code class="block">Agent, bewege dich vorwärts</code> und noch einmal <code class="block">Agent, dreh dich nach links</code>. Rufe zum Schluss wieder <code class="block">rufe plantSection auf</code> auf.</p>
+<h3 class="hint">Tipp</h3>
+<figure><figcaption>Code</figcaption><pre><code>player.onChat(&quot;run&quot;, function () {
+    plantSection()
+})</code></pre></figure>
+<figure><figcaption>Vorlage</figcaption><pre><code>/**
+ * We are calling a function inside a function
+ */
+function plantSection () {
+    for (let index = 0; index &lt; 11; index++) {
+        plantSeed()
+    }
+    agent.move(FORWARD, 1)
+}
+ /**
+ * The code was modified to not place seeds if there&#x27;s no block under the Agent.
+ */
+function plantSeed () {
+    agent.till(FORWARD)
+    agent.move(FORWARD, 1)
+    if (agent.detect(AgentDetection.Block, DOWN)) {
+        agent.place(DOWN)
+    }
+}
+
+/**
+* You need to check if the Agent is stepping on a lapis block turn right, if quartz turn left.
+*/</code></pre></figure>
+<h3>Schritt 2</h3>
+<p>Füge dem Befehl <code class="block">bei Chat</code> eine <code class="block">wenn</code>-Abfrage hinzu. Setze in den <strong>wahr</strong>-Zweig der <code class="block">wenn</code>-Abfrage einen Block <code class="block">" " = " "</code>. Wenn <code class="block">Agent, prüfe Block unten</code> <strong>gleich (=)</strong> <code class="block">Lapislazuli</code> ist, muss der Agent sich <code class="block">Agent, dreh dich nach rechts</code>, <code class="block">Agent, bewege dich vorwärts</code> und noch einmal <code class="block">Agent, dreh dich nach rechts</code>.</p>
+<h3 class="hint">Tipp</h3>
+<figure><figcaption>Code</figcaption><pre><code>player.onChat(&quot;run&quot;, function () {
+    plantSection()
+    if (agent.inspect(AgentInspection.Block, DOWN) == LAPIS_LAZULI_BLOCK) {
+        agent.turn(RIGHT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(RIGHT_TURN)
+    }
+
+})</code></pre></figure>
+<figure><figcaption>Vorlage</figcaption><pre><code>/**
+ * We are calling a function inside a function
+ */
+function plantSection () {
+    for (let index = 0; index &lt; 11; index++) {
+        plantSeed()
+    }
+    agent.move(FORWARD, 1)
+}
+ /**
+ * The code was modified to not place seeds if there&#x27;s no block under the Agent.
+ */
+function plantSeed () {
+    agent.till(FORWARD)
+    agent.move(FORWARD, 1)
+    if (agent.detect(AgentDetection.Block, DOWN)) {
+        agent.place(DOWN)
+    }
+}
+
+/**
+* You need to check if the Agent is stepping on a lapis block turn right, if quartz turn left.
+*/</code></pre></figure>
+<h3>Schritt 3</h3>
+<p>Klicke zweimal auf das <strong>+</strong>-Symbol der <code class="block">wenn</code>-Abfrage. Klicke auf das <strong>-</strong>, um den <strong>sonst</strong>-Block zu löschen. Setze einen Block <code class="block">" " = " "</code> in die <strong>leere</strong> Stelle der <code class="block">sonst wenn</code>-Abfrage. Wenn <code class="block">Agent, prüfe Block unten</code> <strong>gleich (=)</strong> <code class="block">Quarzblock</code> ist, muss der Agent sich <code class="block">Agent, dreh dich nach links</code>, <code class="block">Agent, bewege dich vorwärts</code> und noch einmal <code class="block">Agent, dreh dich nach links</code>.</p>
+<h3 class="hint">Tipp</h3>
+<figure><figcaption>Code</figcaption><pre><code>player.onChat(&quot;run&quot;, function () {
+    plantSection()
+    if (agent.inspect(AgentInspection.Block, DOWN) == LAPIS_LAZULI_BLOCK) {
+        agent.turn(RIGHT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(RIGHT_TURN)
+    } else if (agent.inspect(AgentInspection.Block, DOWN) == BLOCK_OF_QUARTZ) {
+        agent.turn(LEFT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(LEFT_TURN)
+    }
+
+})</code></pre></figure>
+<figure><figcaption>Vorlage</figcaption><pre><code>/**
+ * We are calling a function inside a function
+ */
+function plantSection () {
+    for (let index = 0; index &lt; 11; index++) {
+        plantSeed()
+    }
+    agent.move(FORWARD, 1)
+}
+ /**
+ * The code was modified to not place seeds if there&#x27;s no block under the Agent.
+ */
+function plantSeed () {
+    agent.till(FORWARD)
+    agent.move(FORWARD, 1)
+    if (agent.detect(AgentDetection.Block, DOWN)) {
+        agent.place(DOWN)
+    }
+}
+
+/**
+* You need to check if the Agent is stepping on a lapis block turn right, if quartz turn left.
+*/</code></pre></figure>
+<h3>Schritt 4</h3>
+<p>Füge zum Schluss einen weiteren Aufruf <code class="block">rufe plantSection auf</code> innerhalb des Befehls <code class="block">bei Chat</code> außerhalb der <code class="block">wenn</code>-Abfrage hinzu.</p>
+<h3 class="hint">Tipp</h3>
+<figure><figcaption>Code</figcaption><pre><code>player.onChat(&quot;run&quot;, function () {
+    plantSection()
+    if (agent.inspect(AgentInspection.Block, DOWN) == LAPIS_LAZULI_BLOCK) {
+        agent.turn(RIGHT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(RIGHT_TURN)
+    } else if (agent.inspect(AgentInspection.Block, DOWN) == BLOCK_OF_QUARTZ) {
+        agent.turn(LEFT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(LEFT_TURN)
+    }
+    plantSection()
+})</code></pre></figure>
+<figure><figcaption>Vorlage</figcaption><pre><code>/**
+ * We are calling a function inside a function
+ */
+function plantSection () {
+    for (let index = 0; index &lt; 11; index++) {
+        plantSeed()
+    }
+    agent.move(FORWARD, 1)
+}
+ /**
+ * The code was modified to not place seeds if there&#x27;s no block under the Agent.
+ */
+function plantSeed () {
+    agent.till(FORWARD)
+    agent.move(FORWARD, 1)
+    if (agent.detect(AgentDetection.Block, DOWN)) {
+        agent.place(DOWN)
+    }
+}
+
+/**
+* You need to check what block your Agent is on. If on a lapis block turn right, else if quartz turn left.
+*/
+
+/**
+* You can click on the + button of an If block to add an Else
+*/</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;turn&quot;, function () {
+    plantSection()
+    if (agent.inspect(AgentInspection.Block, DOWN) == LAPIS_LAZULI_BLOCK) {
+        agent.turn(RIGHT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(RIGHT_TURN)
+    } else if (agent.inspect(AgentInspection.Block, DOWN) == BLOCK_OF_QUARTZ) {
+        agent.turn(LEFT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(RIGHT_TURN)
+    }
+    plantSection()
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-5_de/activity_3</code></p></section>
+<section class="card"><h2>Rote Bete!</h2><h3>Schritt 1</h3>
+<p>Drei Funktionen stehen für dich bereit: <code class="block">rufe plantSeed auf</code>, <code class="block">rufe plantSection auf</code> und <code class="block">rufe checkTurn auf</code>. Erstelle zuerst einen neuen Befehl <code class="block">bei Chat</code> und füge deine Bedingung hinzu: <code class="block">solange</code> der Agent <code class="block">Agent, prüfe den Block unten</code> und der Block kein <strong>Goldblock</strong> ist, rufe mit <code class="block">rufe auf</code> die nötigen Funktionen auf.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>/**
+ * We are calling a function inside a function
+ */
+function plantSection () {
+    for (let index = 0; index &lt; 11; index++) {
+        plantSeed()
+    }
+    agent.move(FORWARD, 1)
+}
+ /**
+ * The code was modified to not place seeds if there&#x27;s no block under the Agent.
+ */
+function plantSeed () {
+    agent.till(FORWARD)
+    agent.move(FORWARD, 1)
+    if (agent.detect(AgentDetection.Block, DOWN)) {
+        agent.place(DOWN)
+    }
+}
+function checkTurn () {
+    if (agent.inspect(AgentInspection.Block, DOWN) == LAPIS_LAZULI_BLOCK) {
+        agent.turn(RIGHT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(RIGHT_TURN)
+    } else if (agent.inspect(AgentInspection.Block, DOWN) == BLOCK_OF_QUARTZ) {
+        agent.turn(LEFT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(LEFT_TURN)
+    }
+}</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;plant&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, DOWN) != GOLD_BLOCK) {
+        plantSection()
+        checkTurn()
+    }
+})
+
+function checkTurn () {
+    if (agent.inspect(AgentInspection.Block, DOWN) == LAPIS_LAZULI_BLOCK) {
+        agent.turn(RIGHT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(RIGHT_TURN)
+    } else if (agent.inspect(AgentInspection.Block, DOWN) == BLOCK_OF_QUARTZ) {
+        agent.turn(LEFT_TURN)
+        agent.move(FORWARD, 1)
+        agent.turn(LEFT_TURN)
+    }
+}</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-5_de/activity_4</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

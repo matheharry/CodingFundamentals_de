@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freies Bauen: Deine eigene Geschichte – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 3 · Lektion 6</p>
+<h1>Freies Bauen: Deine eigene Geschichte</h1><p class="lead">Block 3 · Lektion 6</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/3-6_de/Block%203%20Lesson%206%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Rote Bete!</h2><h3>Schritt 1</h3>
+<p>Jetzt bist du dran!</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>blocks.onBlockBroken(GRASS, function () {
+    for (let index = 0; index &lt; 4; index++) {
+
+    }
+})
+player.onTravelled(WALK, function () {
+    player.runChatCommand(&quot;jump&quot;)
+})
+function doSomething () {
+
+}
+player.onItemInteracted(IRON_SHOVEL, function () {
+    player.say(&quot;:)&quot;)
+})
+loops.forever(function () {
+    while (agent.detect(AgentDetection.Block, FORWARD)) {
+        if (blocks.testForBlock(GRASS, pos(0, 0, 0))) {
+
+        }
+        if (agent.inspect(AgentInspection.Block, FORWARD) == 0 + 0) {
+
+        }
+        if (false &amp;&amp; !(false)) {
+
+        }
+    }
+})
+blocks.onBlockPlaced(IRON_SHOVEL, function () {
+    blocks.place(GRASS, pos(0, 0, 0))
+})
+player.onChat(&quot;jump&quot;, function () {
+    gameplay.setWeather(CLEAR)
+    gameplay.timeSet(gameplay.time(DAY))
+})
+let block = BLOCK_OF_QUARTZ
+let block2 = LAPIS_LAZULI_BLOCK
+agent.move(FORWARD, 1)
+agent.turn(LEFT_TURN)
+agent.teleportToPlayer()
+agent.place(FORWARD)
+agent.destroy(FORWARD)
+agent.destroy(FORWARD)
+agent.till(FORWARD)
+agent.dropAll(FORWARD)
+agent.collectAll()
+mobs.spawn(PRIMED_TNT, world(0, 0, 0))
+mobs.spawn(CHICKEN, pos(0, 0, 0))
+agent.setItem(GRASS, 1, 1)</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/3-6_de/lesson-18</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>

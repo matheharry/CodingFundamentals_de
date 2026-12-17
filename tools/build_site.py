@@ -42,6 +42,39 @@ LESSONS = [
      'Block 2 Lesson 1 (Deutsch).mcworld', 'lektion-2-1.html',
      ['material_detect', 'surrounding_detect', 'spiral', '3d_space',
       'simulations']),
+    ('2-2_de', 'Block 2 · Lektion 2', 'Sammeln im Weltraum',
+     'Block 2 Lesson 2 (Deutsch).mcworld', 'lektion-2-2.html',
+     ['find_crater', 'locate_sample', 'find_surface', 'help_agent',
+      'gathering']),
+    ('2-3_de', 'Block 2 · Lektion 3', 'Fehlersuche auf Mond und Mars',
+     'Block 2 Lesson 3 (Deutsch).mcworld', 'lektion-2-3.html',
+     ['activity_1', 'activity_2', 'activity_3', 'activity_4',
+      'activity_5']),
+    ('2-4_de', 'Block 2 · Lektion 4', 'Von Ganymed bis Saturn',
+     'Block 2 Lesson 4 (Deutsch).mcworld', 'lektion-2-4.html',
+     ['activity_1', 'activity_2', 'activity_3', 'activity_4',
+      'activity_5']),
+    ('2-5_de', 'Block 2 · Lektion 5', 'Uranus und Neptun',
+     'Block 2 Lesson 5 (Deutsch).mcworld', 'lektion-2-5.html',
+     ['activity-1']),
+    ('2-6_de', 'Block 2 · Lektion 6', 'Freies Bauen im Weltraum',
+     'Block 2 Lesson 6 (Deutsch).mcworld', 'lektion-2-6.html',
+     ['space']),
+    ('3-1_de', 'Block 3 · Lektion 1', 'Zeitreise: Tests vor dem Zeittor',
+     'Block 3 Lesson 1 (Deutsch).mcworld', 'lektion-3-1.html',
+     ['activity_1', 'activity_2', 'activity_3', 'activity_4', 'activity_5']),
+    ('3-2_de', 'Block 3 · Lektion 2', 'Zeitreise in die Urzeit',
+     'Block 3 Lesson 2 (Deutsch).mcworld', 'lektion-3-2.html',
+     ['activity_1', 'activity_2', 'activity_3']),
+    ('3-4_de', 'Block 3 · Lektion 4', 'Wilder Westen: Goldrausch und Rathaus',
+     'Block 3 Lesson 4 (Deutsch).mcworld', 'lektion-3-4.html',
+     ['activity_1', 'activity_2', 'activity_3']),
+    ('3-5_de', 'Block 3 · Lektion 5', 'Dachfarm und Rote Bete',
+     'Block 3 Lesson 5 (Deutsch).mcworld', 'lektion-3-5.html',
+     ['activity_1', 'activity_2', 'activity_3', 'activity_4']),
+    ('3-6_de', 'Block 3 · Lektion 6', 'Freies Bauen: Deine eigene Geschichte',
+     'Block 3 Lesson 6 (Deutsch).mcworld', 'lektion-3-6.html',
+     ['lesson-18']),
 ]
 
 BLOCK = re.compile(r'``\|\|([^|]+)\|\|``')
@@ -200,7 +233,7 @@ def build():
             fh.write(layout('%s – %s' % (topic, SITE_NAME), '\n'.join(parts)))
 
     index = ['<h1>Minecraft Education: Coding Fundamentals auf Deutsch</h1>',
-             '<p class="lead">Sieben Unterrichtswelten mit deutschen Texten: '
+             '<p class="lead">Siebzehn Unterrichtswelten mit deutschen Texten: '
              'Weltnamen, Schilder, NPC-Dialoge und die Anleitungen im CodeBuilder. '
              'Für Minecraft Education.</p>',
              '<h2>Welten</h2>',
@@ -229,8 +262,9 @@ def build():
              'Nach einem neuen Text ist deshalb ein neues Release nötig. Jedes '
              'Tutorial steht außerdem in der Dateiliste von <code>pxt.json</code>.</p>',
              '<h2>Aufbau des Projekts</h2>',
-             '<ul><li><code>1-1_de</code> bis <code>1-6_de</code>, <code>2-1_de</code>: '
-             'deutsche Welt und deutsche Anleitungen je Lektion</li>'
+             '<ul><li><code>1-1_de</code> bis <code>1-6_de</code>, <code>2-1_de</code> bis <code>2-6_de</code>, '
+             '<code>3-1_de</code>, <code>3-2_de</code>, <code>3-4_de</code> bis <code>3-6_de</code>: '
+             'deutsche Welt und deutsche Anleitungen je Lektion (Block 3 Lektion 3 fehlt im Original)</li>'
              '<li>die <code>.mcworld</code>-Dateien im Hauptordner: englische Originale</li>'
              '<li><code>tools/</code>: Werkzeuge zum Übersetzen und Prüfen der Welten</li>'
              '<li><code>docs/</code>: diese Website</li></ul>',

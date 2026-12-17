@@ -25,10 +25,13 @@ OWNER = 'matheharry'
 REPO = 'CodingFundamentals_de'
 
 LESSON_DIR = {1: '1-1_de', 2: '1-2_de', 3: '1-3_de', 4: '1-4_de',
-              5: '1-5_de', 6: '1-6_de', 7: '2-1_de'}
+              5: '1-5_de', 6: '1-6_de', 7: '2-1_de', 8: '2-2_de',
+              9: '2-3_de', 10: '2-4_de', 11: '2-5_de', 12: '2-6_de',
+              13: '3-1_de', 14: '3-2_de', 16: '3-4_de', 17: '3-5_de',
+              18: '3-6_de'}
 
 URI = re.compile(r'#tutorial:(?:github:)?[Mm]ojang/[Ee]ducation[Cc]ontent'
-                 r'/coding-fun/lesson-(\d+)/([A-Za-z0-9_\-]+)')
+                 r'/coding-fun/lesson-(\d+)(?:/([A-Za-z0-9_\-]+))?')
 
 TEXT_ENTRIES = ('.mcfunction', '.json', '.lang')
 
@@ -46,7 +49,8 @@ def rewrite(text):
     changes = []
 
     def repl(match):
-        lesson, name = int(match.group(1)), match.group(2)
+        lesson = int(match.group(1))
+        name = match.group(2) or 'lesson-%d' % lesson
         folder = local_tutorial(LESSON_DIR.get(lesson), name)
         if folder is None:
             return match.group(0)          # no German text: leave it alone

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Von Ganymed bis Saturn – Coding Fundamentals – Deutsch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand">Coding Fundamentals – Deutsch</span>
+<nav><a href="index.html">Start</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="index.html">Start</a> → Block 2 · Lektion 4</p>
+<h1>Von Ganymed bis Saturn</h1><p class="lead">Block 2 · Lektion 4</p>
+<p><a href="https://github.com/matheharry/CodingFundamentals_de/raw/main/2-4_de/Block%202%20Lesson%204%20%28Deutsch%29.mcworld">Welt herunterladen (.mcworld)</a></p>
+<section class="card"><h2>Umgebung</h2><h3>Schritt 1</h3>
+<p>Solange der Agent den Block <strong>unter</strong> sich <strong>prüft</strong> und er <strong>Packeis</strong> ist, gilt: Wenn der Agent <strong>rechts einen Block erkennt</strong>, muss er sich <strong>vorwärts bewegen</strong>. Sonst muss er sich <strong>nach rechts bewegen</strong>.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;1&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, DOWN) == PACKED_ICE) {
+        if (agent.detect(AgentDetection.Block, RIGHT)) {
+            agent.move(FORWARD, 1)
+        } else {
+            agent.move(RIGHT, 1)
+        }
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-4_de/activity_1</code></p></section>
+<section class="card"><h2>Umgebung</h2><h3>Schritt 1</h3>
+<p>Solange der Agent den Block <strong>unter</strong> sich <strong>prüft</strong> und er <strong>kein Packeis</strong> ist, gilt: Wenn der Agent <strong>rechts einen Block erkennt</strong>, muss er sich <strong>vorwärts bewegen</strong>. Sonst muss er sich <strong>nach rechts bewegen</strong>. In derselben Schleife gilt: Wenn der Agent den Block <strong>unter</strong> sich <strong>prüft</strong> und er ist entweder <strong>Bruchstein</strong> <strong>oder</strong> <strong>Kies</strong>, muss er <strong>nach unten zerstören</strong> und <strong>alles einsammeln</strong>.</p>
+<figure><figcaption>Vorlage</figcaption><pre><code>player.onChat(&quot;ice&quot;, function () {
+    while (0 == 0) {
+        if (true) {
+
+        } else {
+
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == COBBLESTONE ||agent.inspect(AgentInspection.Block, DOWN) == GRAVEL ) {
+
+        }
+    }
+})</code></pre></figure>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;2&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, DOWN) != PACKED_ICE) {
+        if (agent.detect(AgentDetection.Block, RIGHT)) {
+            agent.move(FORWARD, 1)
+        } else {
+            agent.move(RIGHT, 1)
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == COBBLESTONE || agent.inspect(AgentInspection.Block, DOWN) == GRAVEL) {
+            agent.destroy(DOWN)
+            agent.collectAll()
+        }
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-4_de/activity_2</code></p></section>
+<section class="card"><h2>Umgebung</h2><h3>Schritt 1</h3>
+<p>Solange der Agent den Block <strong>unter</strong> sich <strong>prüft</strong> und er <strong>kein Packeis</strong> ist, programmierst du ihn so, dass er folgende Blöcke findet, <strong>zerstört</strong> und <strong>einsammelt</strong>: <strong>Eisen</strong>, <strong>Gold</strong>, <strong>Smaragd</strong> und <strong>Diamant</strong>.</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;3&quot;, function () {
+    agent.setItem(STONE, 64, 1)
+    while (agent.inspect(AgentInspection.Block, DOWN) != PACKED_ICE) {
+        if (agent.inspect(AgentInspection.Block, DOWN) == IRON || agent.inspect(AgentInspection.Block, DOWN) == GOLD) {
+            agent.turn(LEFT_TURN)
+            agent.destroy(DOWN)
+            agent.collectAll()
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == DIAMOND || agent.inspect(AgentInspection.Block, DOWN) == EMERALD) {
+            agent.turn(RIGHT_TURN)
+            agent.destroy(DOWN)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-4_de/activity_3</code></p></section>
+<section class="card"><h2>Umgebung</h2><h3>Schritt 1</h3>
+<p>Zeit, deine Fähigkeiten im Holodeck zu trainieren!</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;3&quot;, function () {
+    agent.setItem(STONE, 64, 1)
+    while (agent.inspect(AgentInspection.Block, DOWN) != PACKED_ICE) {
+        if (agent.inspect(AgentInspection.Block, DOWN) == IRON_ORE || agent.inspect(AgentInspection.Block, DOWN) == GOLD_ORE) {
+            agent.turn(LEFT_TURN)
+            agent.destroy(DOWN)
+            agent.collectAll()
+        }
+        if (agent.inspect(AgentInspection.Block, DOWN) == DIAMOND_ORE || agent.inspect(AgentInspection.Block, DOWN) == EMERALD_ORE) {
+            agent.turn(RIGHT_TURN)
+            agent.destroy(DOWN)
+            agent.collectAll()
+        }
+        agent.move(FORWARD, 1)
+    }
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-4_de/activity_4</code></p></section>
+<section class="card"><h2>Holodeck</h2><h3>Schritt 1</h3>
+<p>Nutze dieses Holodeck, um deine Fähigkeiten zu schärfen!</p>
+<figure><figcaption>Lösung – Ghost-Blöcke</figcaption><pre><code>player.onChat(&quot;3&quot;, function () {
+    while (agent.inspect(AgentInspection.Block, FORWARD) != GOLD_BLOCK) {
+        if (!(agent.detect(AgentDetection.Block, FORWARD))) {
+            agent.move(FORWARD, 1)
+        } else {
+            agent.turn(LEFT_TURN)
+        }
+    }
+agent.place(FORWARD)
+agent.destroy(FORWARD)
+agent.collectAll()
+agent.place(FORWARD)
+agent.setItem(GRASS, 1, 1)
+})</code></pre></figure><p class="meta">CodeBuilder-Link: <code>https://minecraft.makecode.com/?ipc=1&amp;inGame=1&amp;lang=de&amp;noRunOnX=1#tutorial:github:matheharry/CodingFundamentals_de/2-4_de/activity_5</code></p></section>
+</main>
+<footer class="site">
+Deutsche Fassung der Minecraft-Education-Unterrichtsreihe „Coding Fundamentals“.
+<a href="https://github.com/matheharry/CodingFundamentals_de">Quelltext auf GitHub</a>
+</footer>
+</body>
+</html>
