@@ -81,6 +81,274 @@ BLOCK = re.compile(r'``\|\|([^|]+)\|\|``')
 # Fallback titles for tutorials that have no heading of their own.
 TITLES = {'welcome': 'Willkommen'}
 
+# Overview of the three blocks, from the lesson notes.
+BLOCKS = [
+    ('Block 1 · Animal Research Center',
+     'Die Lernenden erstellen Algorithmen, sequenzieren Abläufe und nutzen Schleifen, '
+     'um Probleme in tierischen Lebensräumen zu lösen: Meeresschildkröten, Polarbären, '
+     'Pandas und Graue Wölfe.',
+     'Interaktive Tierforschungszentren. Zuerst steuern die Lernenden allein den Agenten, '
+     'danach arbeiten sie im Team.',
+     ['1-1_de', '1-2_de', '1-3_de', '1-4_de', '1-5_de', '1-6_de']),
+    ('Block 2 · Minecraft Space Center',
+     'Die Lernenden üben Debugging, Bedingungen, Operatoren und Schleifen und sammeln '
+     'Materialien im Sonnensystem.',
+     'Raumfahrt-Abenteuer mit dem Agenten zu Mond, Merkur, Venus, Mars, Jupiter und Neptun. '
+     'Die Lernenden arbeiten einzeln und besprechen ihre Ergebnisse danach gemeinsam.',
+     ['2-1_de', '2-2_de', '2-3_de', '2-4_de', '2-5_de', '2-6_de']),
+    ('Block 3 · Zeitreise',
+     'Die Lernenden nutzen Variablen, Ereignisse, Bedingungen und Funktionen und meistern '
+     'Zeitreisen von der Urzeit bis in die Zukunft.',
+     'Ein fehlerhaftes Zeitreise-Gerät führt zu Hindernissen in der Urzeit, im Wilden Westen '
+     'und auf einer Dachfarm. Die letzten Lektionen sind für die Mehrspieler-Welt gedacht.',
+     ['3-1_de', '3-2_de', '3-4_de', '3-5_de', '3-6_de']),
+]
+
+# Short description, duration, goals, activities and competences per lesson,
+# taken from the lesson notes.
+INFO = {
+    '1-1_de': {
+        'duration': '45 min',
+        'desc': 'Einführung in Minecraft Education und den Code Builder: Die Lernenden '
+                'bewegen sich in der Welt, programmieren den Agenten und üben Sequenzierung.',
+        'goals': ['In Minecraft Education sicher bewegen',
+                  'Code Builder öffnen und verwenden',
+                  'Den Agenten programmieren',
+                  'Einfache Algorithmen erstellen',
+                  'Sequenzierung verstehen',
+                  'Fehler finden und beheben (Debugging)'],
+        'activities': ['Minecraft-Augen-Fitnesstest', 'Minecraft-Navigation',
+                       'Lerne den Agenten kennen', 'Agent, beweg dich!',
+                       'Agent, beweg dich nach oben!',
+                       'Bonus: Fortgeschrittene Simulation'],
+        'competences': ['Kommunikation', 'Kritisches Denken'],
+    },
+    '1-2_de': {
+        'duration': '45 min',
+        'desc': 'Auf den Galapagos-Inseln untersuchen die Lernenden die Niststrände der '
+                'Meeresschildkröten und reparieren Schäden mit dem Agenten. Sie üben '
+                'Algorithmen, Sequenzierung, Mustererkennung und Schleifen.',
+        'goals': ['Mit Pseudocode Algorithmen erstellen',
+                  'Code testen und Fehler beheben',
+                  'Sequenzierung, Mustererkennung und Schleifen anwenden',
+                  'Eine Coding-Denkweise entwickeln'],
+        'activities': ['Den Spuren der Schildkröten folgen',
+                       'Der Spur um Hindernisse folgen',
+                       'Den Weg freiräumen', 'Müll einsammeln',
+                       'Bonus: Den Strand räumen'],
+        'competences': ['Kritisches Denken', 'Problemlösen', 'Kommunikation'],
+    },
+    '1-3_de': {
+        'duration': '60 min',
+        'desc': 'In der Arktis hat ein Eisbärenjunges seine Familie verloren. Die Lernenden '
+                'programmieren den Agenten mit Schleifen und Bedingungen, graben Wege, '
+                'bauen Brücken und üben Debugging.',
+        'goals': ['Schleifen und Bedingungen nutzen',
+                  'Code testen und Fehler beheben',
+                  'Eine Aufgabe in kleine Teile zerlegen',
+                  'Den Agenten Wege graben, Brücken und Türme bauen lassen'],
+        'activities': ['Finde das Junge!', 'Die große Schlucht!',
+                       'Höher hinaus! – Der Turm', 'Höher hinaus! – Die Leiter',
+                       'Bonus: Getrennte Familie!'],
+        'competences': ['Kritisches Denken', 'Problemlösen'],
+    },
+    '1-4_de': {
+        'duration': '45 min',
+        'desc': 'Im Pandaschutzgebiet bauen die Lernenden mit dem Agenten einen Eichenzaun '
+                'und pflanzen Bambus und Löwenzahn. Sie üben verschachtelte Schleifen.',
+        'goals': ['Den Agenten über mehrere Seiten eines Grundstücks führen',
+                  'Schleifen ineinander verschachteln',
+                  'Dem Agenten Material geben und Blöcke setzen lassen',
+                  'Die Drehung am Ende jeder Seite einplanen',
+                  'Code testen und Fehler beheben'],
+        'activities': ['Sichere das Gebiet', 'Bambus-Rand', 'Bambus-Versteck',
+                       'Mach die Gegend schön!'],
+        'competences': ['Kritisches Denken', 'Problemlösen', 'Kommunikation'],
+    },
+    '1-5_de': {
+        'duration': '45 min',
+        'desc': 'Bei den Wölfen bauen die Lernenden ein Hühnergehege aus Eisengitter, legen '
+                'Stolperdraht aus und entfernen Blattwerk. Sie üben verschachtelte Schleifen '
+                'und Bedingungen.',
+        'goals': ['Schleifen ineinander verschachteln',
+                  'Eine solange-Schleife mit Agent, erkenne und nicht verwenden',
+                  'Den Agenten bis zur Goldplatte steuern',
+                  'Blöcke setzen und Blattwerk zerstören',
+                  'Code testen und Fehler beheben'],
+        'activities': ['Vieh', 'Hühnergehege', 'Entferne das Blattwerk!',
+                       'Verscheuchen'],
+        'competences': ['Kritisches Denken', 'Problemlösen', 'Kommunikation'],
+    },
+    '1-6_de': {
+        'duration': '45 min',
+        'desc': 'Abschluss des Animal Research Center: Die Lernenden bauen den Tieren mit '
+                'dem Agenten das richtige Zuhause und wenden alle Befehle aus den Lektionen '
+                '1 bis 5 frei an.',
+        'goals': ['Die gelernten Befehle und Blöcke frei anwenden',
+                  'Ein Zuhause für ein Tier planen und bauen',
+                  'Schleifen und Bedingungen wiederholen',
+                  'Code testen und Fehler beheben',
+                  'Die eigene Arbeit vorstellen und erklären'],
+        'activities': ['Gemeinsame Aufgabe: Den Tieren das richtige Zuhause bauen'],
+        'competences': ['Kreativität', 'Problemlösen', 'Kommunikation'],
+    },
+    '2-1_de': {
+        'duration': '45 min',
+        'desc': 'Start des Minecraft Space Center: Der Agent prüft Blöcke, erkennt '
+                'Hindernisse und sammelt Goldblöcke ein. Die Lernenden üben Bedingungen '
+                'und Solange-Schleifen.',
+        'goals': ['Blöcke mit prüfe Block untersuchen',
+                  'Blöcke und Hindernisse mit erkenne Block finden',
+                  'Bedingungen (wenn / sonst) und Solange-Schleifen verwenden',
+                  'Den Agenten Goldblöcke zerstören und einsammeln lassen',
+                  'Ein Programm testen und Fehler selbst finden'],
+        'activities': ['Erkenne dein erstes Material', 'Die Umgebung', 'Spirale',
+                       'Raum in 3D', 'Bonus: Simulation'],
+        'competences': ['Kritisches Denken', 'Problemlösen', 'Ausdauer'],
+    },
+    '2-2_de': {
+        'duration': '45 min',
+        'desc': 'Auf Merkur und Venus sammelt der Agent Proben: blaues Eis und Eisenerz. '
+                'Die Lernenden festigen Schleifen und Bedingungen.',
+        'goals': ['Anweisungen befolgen, auch wenn der Agent außer Sichtweite arbeitet',
+                  'Operatoren, Bedingungen und Solange-Schleifen verwenden',
+                  'Code testen und Fehler beheben',
+                  'Eine Coding-Denkweise entwickeln',
+                  'Proben im Digitalisierer abgeben'],
+        'activities': ['Umgebung – Einen Krater auf dem Merkur finden',
+                       'Finde die Probe!', 'Erreiche Magma', 'Eisen',
+                       'Bonus: Holodeck'],
+        'competences': ['Problemlösen', 'Kritisches Denken', 'Ausdauer'],
+    },
+    '2-3_de': {
+        'duration': '45 min',
+        'desc': 'Auf Mond und Mars reparieren die Lernenden den Code von Robotern und '
+                'einem Rover. Sie üben Debugging mit den fünf Schritten der Fehlersuche.',
+        'goals': ['Code testen und Fehler beheben',
+                  'Einen wirksamen Ablauf für die Fehlersuche anwenden',
+                  'Ausdauer und Sorgfalt üben',
+                  'Fehler als Lernchance sehen'],
+        'activities': ['Finde den Stein', 'Tiefer Stein',
+                       'Spüre den Rover auf', 'Repariere den Rover',
+                       'Bonus: Holodeck'],
+        'competences': ['Problemlösen', 'Kritisches Denken', 'Ausdauer'],
+    },
+    '2-4_de': {
+        'duration': '45 min',
+        'desc': 'Auf Ganymed und am Saturn sammeln die Lernenden Proben. Sie üben '
+                'Vergleichsoperatoren und die Oder-Verknüpfung in Bedingungen.',
+        'goals': ['Vergleichsoperatoren in Bedingungen verwenden',
+                  'Zwei Bedingungen mit oder verknüpfen',
+                  'Den Agenten mehrere Dinge gleichzeitig erledigen lassen',
+                  'Code testen und Fehler beheben'],
+        'activities': ['Ganymed – Proben im Takt',
+                       'Ganymed – Gesteinsproben sammeln',
+                       'Saturns Ringe – Edelmetalle abbauen', 'Simulation',
+                       'Holodeck'],
+        'competences': ['Problemlösen', 'Kritisches Denken', 'Ausdauer'],
+    },
+    '2-5_de': {
+        'duration': '45 min',
+        'desc': 'Bei Uranus und Triton lesen die Lernenden zuerst drei Code-Schnipsel, '
+                'erklären sie und wählen dann im Spiel den passenden Code aus. Im Spiel '
+                'gibt es nur einen Versuch.',
+        'goals': ['Code-Schnipsel lesen und erklären',
+                  'Vorhersagen, was der Agent im Spiel macht',
+                  'Den passenden Code auswählen und testen',
+                  'Ausdauer und Sorgfalt üben'],
+        'activities': ['Planetenbesuch – Uranus\' Ringe',
+                       'Planetenbesuch – Neptuns Mond Triton'],
+        'competences': ['Kritisches Denken', 'Problemlösen', 'Ausdauer'],
+    },
+    '2-6_de': {
+        'duration': '60+ min',
+        'desc': 'Abschluss von Block 2: In Gruppen von 3 bis 4 Personen bauen die '
+                'Lernenden in einer Mehrspieler-Welt eigene Programmieraufgaben und '
+                'stellen sie vor.',
+        'goals': ['Die Konzepte aus Block 2 anwenden',
+                  'Mindestens zwei Algorithmen für eine Aufgabe erstellen',
+                  'Eine Aufgabe gemeinsam planen, bauen, testen und dokumentieren',
+                  'Die Lösung vor der Klasse vorstellen'],
+        'activities': ['Erz abbauen', 'Labyrinth lösen',
+                       'Goldene Blöcke sammeln',
+                       'Der Wand zu den Goldblöcken folgen',
+                       'Diamanten im Krater finden'],
+        'competences': ['Kommunikation', 'Kreativität', 'Kritisches Denken',
+                        'Problemlösen'],
+    },
+    '3-1_de': {
+        'duration': '45 min',
+        'desc': 'Dr. March bereitet die Lernenden auf die erste Zeitreise vor. In fünf '
+                'Tests lernen sie Variablen, Ereignisse, Bedingungen und Schleifen kennen '
+                'und verändern die Spielwelt mit Code.',
+        'goals': ['Ein Ereignis mit Code verbinden',
+                  'Eine Variable erstellen, ändern und ausgeben',
+                  'Eine Bedingung und eine Schleife (für immer) verwenden',
+                  'Die Spielwelt mit Code verändern',
+                  'Ein Programm testen und verbessern'],
+        'activities': ['Lavaschwimmen', 'Der Aufstieg', 'Bauen',
+                       'Veränder die Welt!', 'Lass es regnen!'],
+        'competences': ['Problemlösen', 'Kritisches Denken', 'Kreativität'],
+    },
+    '3-2_de': {
+        'duration': '45 min',
+        'desc': 'Das Zeitportal hat die Lernenden in der Urzeit abgesetzt. Sie schleichen '
+                'unsichtbar am Spinosaurus vorbei, finden einen Weg durch den Tempel und '
+                'versorgen das Portal mit Strom.',
+        'goals': ['Ein Ereignis für das Schleichen verwenden',
+                  'Den Effekt Unsichtbarkeit anwenden',
+                  'Eine Bedingung mit einer Blockprüfung verbinden',
+                  'Wetter und Blitz mit Code steuern',
+                  'Eigene Lösungswege finden und vergleichen'],
+        'activities': ['Am Dinosaurier vorbei!', 'Sandburg!',
+                       'Versorge das Portal mit Strom!'],
+        'competences': ['Problemlösen', 'Kreativität', 'Kritisches Denken'],
+    },
+    '3-4_de': {
+        'duration': '45 min',
+        'desc': 'Im Wilden Westen um 1850 hilft der Agent beim Erzabbau und baut Häuser '
+                'und ein Rathaus. Die Lernenden arbeiten mit Variablen, Chat-Befehlen mit '
+                'Zahlen und verschachtelten Schleifen.',
+        'goals': ['Einen Chat-Befehl mit einer Zahl schreiben',
+                  'Den Agenten mit Zahlen im Chat-Befehl steuern',
+                  'Eine Variable für Länge, Breite und Höhe verwenden',
+                  'Verschachtelte Schleifen verwenden',
+                  'Ein Bauwerk aus Stein planen und bauen'],
+        'activities': ['Baue die Rohstoffe ab!', 'Baue ein erstes Haus!',
+                       'Baue ein Rathaus!'],
+        'competences': ['Problemlösen', 'Kritisches Denken', 'Kommunikation'],
+    },
+    '3-5_de': {
+        'duration': '45 min',
+        'desc': 'Auf einer Dachfarm braucht das Zeitportal Rote Bete. Die Lernenden '
+                'bringen dem Agenten das Pflanzen bei und arbeiten mit Funktionen, '
+                'Bedingungen und einer solange-Schleife.',
+        'goals': ['Eine Funktion aufrufen und wiederverwenden',
+                  'Einen Chat-Befehl erstellen, der eine Funktion mehrmals aufruft',
+                  'Eine Bedingung mit wenn und sonst wenn verwenden',
+                  'Den Block unter dem Agenten prüfen',
+                  'Mehrere Funktionen in einer solange-Schleife verbinden'],
+        'activities': ['Pflanze einen Samen!',
+                       'Baue ein Rathaus! (eine ganze Reihe Samen pflanzen)',
+                       'Rote Bete pflanzen!', 'Rote Bete!',
+                       'Ernten und abgeben'],
+        'competences': ['Problemlösen', 'Kritisches Denken', 'Kreativität'],
+    },
+    '3-6_de': {
+        'duration': '45 min',
+        'desc': 'Letzte Lektion: Die Lernenden gestalten im Kreativmodus ihre eigene '
+                'Aktivität und wenden Schleifen, Bedingungen, Operatoren und Variablen an.',
+        'goals': ['Alle Programmierkonzepte der Reihe anwenden',
+                  'Eine eigene Aufgabe entwerfen und planen',
+                  'Code in einer Funktion organisieren',
+                  'Eigene Ideen umsetzen und präsentieren',
+                  'Fehler selbst finden und beheben'],
+        'activities': ['Rote Bete! – Jetzt bist du dran! (freies Projekt)'],
+        'competences': ['Kreativität', 'Problemlösen', 'Kritisches Denken',
+                        'Kommunikation'],
+    },
+}
+
 
 # ---------------------------------------------------------------- markdown --
 def inline(text):
@@ -198,6 +466,7 @@ def build():
 
     for folder, label, topic, world, page, names in LESSONS:
         world_path = '%s/%s' % (folder, world)
+        info = INFO.get(folder, {})
         found = [n for n in names
                  if os.path.isfile(os.path.join(ROOT, folder, n + '.md'))]
         rows.append(
@@ -211,9 +480,23 @@ def build():
                download_url(world_path), page))
 
         parts = ['<p class="crumbs"><a href="index.html">Start</a> → %s</p>' % label,
-                 '<h1>%s</h1><p class="lead">%s</p>' % (topic, label),
+                 '<h1>%s</h1>' % topic,
+                 '<p class="lead">%s</p>' % html.escape(info.get('desc', '')),
+                 '<p class="meta">%s · Dauer: %s</p>'
+                 % (label, html.escape(info.get('duration', ''))),
                  '<p><a href="%s">Welt herunterladen (.mcworld)</a></p>'
                  % download_url(world_path)]
+        if info.get('goals'):
+            parts.append('<h2>Lernziele</h2><ul>%s</ul>'
+                         % ''.join('<li>%s</li>' % html.escape(g)
+                                   for g in info['goals']))
+        if info.get('activities'):
+            parts.append('<h2>Aktivitäten</h2><ul>%s</ul>'
+                         % ''.join('<li>%s</li>' % html.escape(a)
+                                   for a in info['activities']))
+        if info.get('competences'):
+            parts.append('<p class="meta">Geförderte Kompetenzen: %s</p>'
+                         % html.escape(', '.join(info['competences'])))
         if not found:
             parts.append('<p>Für diese Welt gibt es noch keine deutschen '
                          'Tutorial-Texte. Sie lädt im CodeBuilder weiterhin die '
@@ -232,10 +515,32 @@ def build():
         with open(os.path.join(DOCS, page), 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(layout('%s – %s' % (topic, SITE_NAME), '\n'.join(parts)))
 
+    block_cards = []
+    for title, goal, method, folders in BLOCKS:
+        items = []
+        for folder, label, topic, world, page, names in LESSONS:
+            if folder not in folders:
+                continue
+            short = label.split('· ')[-1]
+            desc = INFO.get(folder, {}).get('desc', '')
+            items.append('<li><a href="%s">%s: %s</a><br>'
+                         '<span class="meta">%s</span></li>'
+                         % (page, short, html.escape(topic), html.escape(desc)))
+        block_cards.append(
+            '<div class="card"><h3>%s</h3><p>%s</p>'
+            '<p class="meta">%s</p><ul>%s</ul></div>'
+            % (html.escape(title), html.escape(goal), html.escape(method),
+               ''.join(items)))
+
     index = ['<h1>Minecraft Education: Coding Fundamentals auf Deutsch</h1>',
              '<p class="lead">Siebzehn Unterrichtswelten mit deutschen Texten: '
              'Weltnamen, Schilder, NPC-Dialoge und die Anleitungen im CodeBuilder. '
              'Für Minecraft Education.</p>',
+             '<h2>Die Reihe</h2>',
+             '<p>Die Reihe besteht aus drei Blöcken mit 17 Lektionen. Jede Lektion '
+             'dauert etwa 45 Minuten, das ganze Curriculum etwa 18 Stunden. '
+             'Block 3 Lektion 3 gibt es im Original nicht.</p>',
+             '\n'.join(block_cards),
              '<h2>Welten</h2>',
              '<table><thead><tr><th>Einheit</th><th>Thema</th><th>Welt</th>'
              '<th>Texte</th></tr></thead><tbody>',
